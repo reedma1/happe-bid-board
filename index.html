@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Happe Commercial | Pre-Con Bid Board</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <img class="logo" src="assets/logo.png" alt="Happe Commercial">
+    <div class="top-text">
+      <h1>Pre-Con Bid Board</h1>
+      <p id="refreshed" class="muted-on-dark">Loading...</p>
+    </div>
+    <nav class="jump" aria-label="Sections">
+      <a href="#snapshot">Snapshot</a>
+      <a href="#calendar">Look-ahead</a>
+      <a href="#board">Bid board</a>
+      <a href="#updates">Updates</a>
+      <a href="#links">Links</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="load-error" class="banner error" hidden></div>
+
+    <section id="snapshot" aria-labelledby="h-snapshot">
+      <h2 id="h-snapshot">Snapshot</h2>
+      <div id="snapshot-cards" class="cards"></div>
+      <div id="stage-bars" class="stage-bars"></div>
+    </section>
+
+    <section id="calendar" aria-labelledby="h-calendar">
+      <h2 id="h-calendar">Look-ahead</h2>
+      <ol id="calendar-list" class="cal"></ol>
+    </section>
+
+    <section id="board" aria-labelledby="h-board">
+      <h2 id="h-board">Bid board</h2>
+      <div id="bucket-tabs" class="tabs" role="tablist" aria-label="Board bucket"></div>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search project, city, category" aria-label="Search projects">
+        <div id="stage-filter" class="chips" role="group" aria-label="Filter by stage"></div>
+      </div>
+      <p id="board-count" class="muted"></p>
+      <div id="local-marks" class="banner" hidden></div>
+      <div id="cards" class="grid"></div>
+    </section>
+
+    <section id="updates" aria-labelledby="h-updates">
+      <h2 id="h-updates">Field updates <span class="tag">append-only</span></h2>
+      <form id="update-form" class="update-form">
+        <label>Name <input id="u-author" required maxlength="60" autocomplete="name"></label>
+        <label>Update <textarea id="u-text" required rows="3" maxlength="2000" placeholder="What changed on the bids today"></textarea></label>
+        <div class="row">
+          <button type="submit" class="btn primary">Post update</button>
+          <button type="button" id="copy-updates" class="btn">Copy unsynced updates as JSON</button>
+          <span id="copy-status" class="muted" role="status"></span>
+        </div>
+        <p class="muted">New posts are saved in this browser only. Copy them and send to Bid Board to add them to the shared log. Past updates cannot be edited or deleted.</p>
+      </form>
+      <ul id="update-list" class="updates"></ul>
+    </section>
+
+    <section id="links" aria-labelledby="h-links">
+      <h2 id="h-links">Other tools</h2>
+      <div id="link-cards" class="cards"></div>
+    </section>
+  </main>
+
+  <footer>Source: Central Iowa Project Pipeline workbook. Dollar figures are not shown on this board.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
