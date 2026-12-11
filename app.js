@@ -2,7 +2,7 @@
   "use strict";
 
   var TZ = "America/Chicago";
-  var ACTIVE = ["Pursue", "Hard Bid"];
+  var ACTIVE = ["Pursue"];
   var KEY_UPDATES = "bidboard.updates.v1";
   var KEY_AUTHOR = "bidboard.author.v1";
   var KEY_STAGES = "bidboard.stagemarks.v1";
@@ -87,9 +87,8 @@
       .sort(function (a, b) { return dueEndMs(a) - dueEndMs(b); });
     var overdue = active.filter(function (p) { return p.due && dueEndMs(p) < naiveMs(now.naive); });
     var cards = [
-      stat("Active bids", active.length, "Pursue " + count("Pursue") + " / Hard Bid " + count("Hard Bid"), ""),
-      stat("Leads, no date yet", count("Due Date Unknown"), "Due Date Unknown", ""),
-      stat("Passed on", count("Not Interested"), "Not Interested", ""),
+      stat("Active bids", active.length, "Pursue", ""),
+      stat("Potential interest", count("Potential Interest"), "Leads to watch", ""),
       stat("Past due, still active", overdue.length, overdue.length ? "Check workbook status" : "None", overdue.length ? "warn" : "")
     ];
     if (upcoming.length) {
@@ -113,7 +112,7 @@
     });
 
     var src = data.source;
-    $("refreshed").textContent = "Refreshed " + fmtStamp(data.generated_at) + " | workbook last updated " + (src.workbook_last_updated || "unknown") + " | " + src.rows_parsed + " projects";
+    $("refreshed").textContent = "Refreshed " + fmtStamp(data.generated_at) + " | workbook last updated " + (src.workbook_last_updated || "unknown") + " | " + src.rows_visible + " projects";
   }
 
   function stat(label, value, sub, cls, small) {
@@ -229,7 +228,7 @@
     if (p.scope) more.appendChild(el("p", { text: p.scope }));
     if (p.intel) more.appendChild(el("p", { text: "Latest: " + p.intel }));
 
-    var cls = "proj" + (p.bucket === "Hard Bid" ? " hard" : "") + (ACTIVE.indexOf(p.bucket) < 0 ? " cold" : "");
+    var cls = "proj" + (ACTIVE.indexOf(p.bucket) < 0 ? " cold" : "");
     return el("article", { class: cls }, [
       title,
       el("div", { class: "meta", text: [p.bucket, p.city].filter(Boolean).join(" | ") }),

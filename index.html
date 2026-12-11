@@ -16,9 +16,9 @@
     </div>
     <nav class="jump" aria-label="Sections">
       <a href="#snapshot">Snapshot</a>
+      <a href="#updates">Updates</a>
       <a href="#calendar">Look-ahead</a>
       <a href="#board">Bid board</a>
-      <a href="#updates">Updates</a>
       <a href="#links">Links</a>
     </nav>
   </header>
@@ -30,23 +30,6 @@
       <h2 id="h-snapshot">Snapshot</h2>
       <div id="snapshot-cards" class="cards"></div>
       <div id="stage-bars" class="stage-bars"></div>
-    </section>
-
-    <section id="calendar" aria-labelledby="h-calendar">
-      <h2 id="h-calendar">Look-ahead</h2>
-      <ol id="calendar-list" class="cal"></ol>
-    </section>
-
-    <section id="board" aria-labelledby="h-board">
-      <h2 id="h-board">Bid board</h2>
-      <div id="bucket-tabs" class="tabs" role="tablist" aria-label="Board bucket"></div>
-      <div class="toolbar">
-        <input id="search" type="search" placeholder="Search project, city, category" aria-label="Search projects">
-        <div id="stage-filter" class="chips" role="group" aria-label="Filter by stage"></div>
-      </div>
-      <p id="board-count" class="muted"></p>
-      <div id="local-marks" class="banner" hidden></div>
-      <div id="cards" class="grid"></div>
     </section>
 
     <section id="updates" aria-labelledby="h-updates">
@@ -62,6 +45,29 @@
         <p class="muted">New posts are saved in this browser only. Copy them and send to Bid Board to add them to the shared log. Past updates cannot be edited or deleted.</p>
       </form>
       <ul id="update-list" class="updates"></ul>
+    </section>
+
+    <section id="calendar" aria-labelledby="h-calendar">
+      <h2 id="h-calendar">Look-ahead</h2>
+      <ol id="calendar-list" class="cal"></ol>
+    </section>
+
+    <section id="board" aria-labelledby="h-board">
+      <h2 id="h-board">Bid board</h2>
+      <ul id="tab-legend" class="legend" aria-label="What each tab means">
+        <li><b>Active:</b> bids we are pursuing right now.</li>
+        <li><b>Pursue:</b> same set as Active, shown on its own tab.</li>
+        <li><b>Potential Interest:</b> leads being watched or reviewed.</li>
+        <li><b>All:</b> every project shown on this board.</li>
+      </ul>
+      <div id="bucket-tabs" class="tabs" role="tablist" aria-label="Board bucket"></div>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search project, city, category" aria-label="Search projects">
+        <div id="stage-filter" class="chips" role="group" aria-label="Filter by stage"></div>
+      </div>
+      <p id="board-count" class="muted"></p>
+      <div id="local-marks" class="banner" hidden></div>
+      <div id="cards" class="grid"></div>
     </section>
 
     <section id="links" aria-labelledby="h-links">
