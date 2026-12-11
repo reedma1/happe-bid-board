@@ -307,15 +307,114 @@
       store(KEY_UPDATES, list);
       store(KEY_AUTHOR, author);
       $("u-text").value = "";
+      $("form-status").textContent = "Saved in this browser. It now shows in Field updates.";
       renderUpdates();
     });
     var btn = $("copy-updates");
     btn.addEventListener("click", function () {
       var list = localUpdates();
-      if (!list.length) { $("copy-status").textContent = "No unsynced updates."; return; }
-      $("copy-status").textContent = "";
+      if (!list.length) { $("form-status").textContent = "No unsynced updates."; return; }
+      $("form-status").textContent = "";
       copy(JSON.stringify(list, null, 2), btn);
     });
+  }
+
+  // ---------- menu drawer + panels ----------
+  function wireMenu() {
+    var btn = $("menu-btn"), drawer = $("drawer"), backdrop = $("backdrop");
+    function setDrawer(open) {
+      drawer.classList.toggle("open", open);
+      drawer.setAttribute("aria-hidden", String(!open));
+      backdrop.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      if (open) drawer.querySelector("[data-close-drawer]").focus(); else btn.focus();
+    }
+    function isOpen() { return drawer.classList.contains("open"); }
+    btn.addEventListener("click", function () { setDrawer(!isOpen()); });
+    backdrop.addEventListener("click", function () { setDrawer(false); });
+    drawer.querySelector("[data-close-drawer]").addEventListener("click", function () { setDrawer(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen()) setDrawer(false); });
+
+    function openPanel(id, before) {
+      setDrawer(false);
+      if (before) before();
+      $(id).showModal();
+    }
+    $("open-update").addEventListener("click", function () { openPanel("dlg-update"); });
+    $("open-month").addEventListener("click", function () { openPanel("dlg-month", openMonth); });
+    Array.prototype.forEach.call(document.querySelectorAll("dialog"), function (dlg) {
+      dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); }); // click on dim area
+      dlg.querySelector("[data-close-dialog]").addEventListener("click", function () { dlg.close(); });
+    });
+    $("month-prev").addEventListener("click", function () { shiftMonth(-1); });
+    $("month-next").addEventListener("click", function () { shiftMonth(1); });
+    $("month-today").addEventListener("click", function () { openMonth(true); });
+  }
+
+  // ---------- monthly calendar ----------
+  var month = { y: 0, m: 0, sel: null }; // m is 0-11
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function isoDay(y, m, d) { return y + "-" + pad2(m + 1) + "-" + pad2(d); }
+  function itemsOn(iso) { return data.calendar.filter(function (i) { return i.date === iso; }); }
+
+  // Open on the current month if it has items, else the next month with items, else the last one.
+  function openMonth(forceToday) {
+    var now = nowCT(), cur = now.date.slice(0, 7);
+    var has = function (ym) { return data.calendar.some(function (i) { return i.date.slice(0, 7) === ym; }); };
+    var ym = cur;
+    if (!forceToday && !has(cur) && data.calendar.length) {
+      var next = data.calendar.filter(function (i) { return i.date >= now.date; })[0];
+      ym = (next || data.calendar[data.calendar.length - 1]).date.slice(0, 7);
+    }
+    month.y = +ym.slice(0, 4); month.m = +ym.slice(5, 7) - 1;
+    month.sel = ym === cur ? now.date : null;
+    renderMonth();
+  }
+
+  function shiftMonth(delta) {
+    var d = new Date(Date.UTC(month.y, month.m + delta, 1));
+    month.y = d.getUTCFullYear(); month.m = d.getUTCMonth(); month.sel = null;
+    renderMonth();
+  }
+
+  function renderMonth() {
+    var today = nowCT().date;
+    $("month-title").textContent = new Date(Date.UTC(month.y, month.m, 1)).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+    var grid = $("month-grid");
+    grid.textContent = "";
+    ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].forEach(function (d) { grid.appendChild(el("div", { class: "dow", role: "columnheader", text: d })); });
+    var lead = new Date(Date.UTC(month.y, month.m, 1)).getUTCDay();
+    var days = new Date(Date.UTC(month.y, month.m + 1, 0)).getUTCDate();
+    for (var i = 0; i < lead; i++) grid.appendChild(el("div", { class: "day blank", "aria-hidden": "true" }));
+    for (var d = 1; d <= days; d++) {
+      var iso = isoDay(month.y, month.m, d), n = itemsOn(iso).length;
+      var cls = "day" + (n ? " has-events" : "") + (iso === today ? " today" : "") + (iso === month.sel ? " selected" : "");
+      var b = el("button", { class: cls, type: "button", "data-date": iso, "aria-pressed": String(iso === month.sel), "aria-label": iso + (n ? ", " + n + (n === 1 ? " item" : " items") : ", no items") },
+        [el("span", { class: "num", text: String(d) }), n ? el("span", { class: "dot", text: String(n) }) : null]);
+      b.addEventListener("click", function (e) { month.sel = e.currentTarget.getAttribute("data-date"); renderMonth(); });
+      grid.appendChild(b);
+    }
+    renderMonthDetail();
+  }
+
+  function renderMonthDetail() {
+    var box = $("month-detail");
+    box.textContent = "";
+    if (!month.sel) { box.appendChild(el("p", { class: "muted", text: "Tap a date to see its tasks and events." })); return; }
+    var t = new Date(Date.UTC(+month.sel.slice(0, 4), +month.sel.slice(5, 7) - 1, +month.sel.slice(8, 10)));
+    box.appendChild(el("h3", { text: t.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }) }));
+    var items = itemsOn(month.sel);
+    if (!items.length) { box.appendChild(el("p", { class: "muted", text: "No scheduled items on this date." })); return; }
+    var ul = el("ul", { class: "day-items" });
+    items.forEach(function (i) {
+      var when = i.start ? fmtClock(i.start) + (i.end ? " - " + fmtClock(i.end) : "") : "All day";
+      var title = el("b", { text: i.title });
+      title.appendChild(el("span", { class: "kind " + i.kind, text: i.kind === "bid-due" ? "bid due" : "event" }));
+      ul.appendChild(el("li", {}, [title, el("div", { class: "muted", text: when }), i.detail ? el("div", { text: i.detail }) : null, i.source ? el("div", { class: "muted", text: "Source: " + i.source }) : null]));
+    });
+    box.appendChild(ul);
   }
 
   // ---------- links ----------
@@ -348,6 +447,7 @@
     renderUpdates();
     renderLinks();
     wireUpdateForm();
+    wireMenu();
     $("search").addEventListener("input", function (e) { state.query = e.target.value; renderBoard(); });
   }
 

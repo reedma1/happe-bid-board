@@ -9,6 +9,7 @@
 </head>
 <body>
   <header class="top">
+    <button id="menu-btn" class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">&#9776;</button>
     <img class="logo" src="assets/logo.png" alt="Happe Commercial">
     <div class="top-text">
       <h1>Pre-Con Bid Board</h1>
@@ -16,10 +17,9 @@
     </div>
     <nav class="jump" aria-label="Sections">
       <a href="#snapshot">Snapshot</a>
-      <a href="#updates">Updates</a>
+      <a href="#updates">Field updates</a>
       <a href="#calendar">Look-ahead</a>
       <a href="#board">Bid board</a>
-      <a href="#links">Links</a>
     </nav>
   </header>
 
@@ -34,16 +34,7 @@
 
     <section id="updates" aria-labelledby="h-updates">
       <h2 id="h-updates">Field updates <span class="tag">append-only</span></h2>
-      <form id="update-form" class="update-form">
-        <label>Name <input id="u-author" required maxlength="60" autocomplete="name"></label>
-        <label>Update <textarea id="u-text" required rows="3" maxlength="2000" placeholder="What changed on the bids today"></textarea></label>
-        <div class="row">
-          <button type="submit" class="btn primary">Post update</button>
-          <button type="button" id="copy-updates" class="btn">Copy unsynced updates as JSON</button>
-          <span id="copy-status" class="muted" role="status"></span>
-        </div>
-        <p class="muted">New posts are saved in this browser only. Copy them and send to Bid Board to add them to the shared log. Past updates cannot be edited or deleted.</p>
-      </form>
+      <p class="muted">Read-only log. To add one, open the menu (top left) and pick Manual Field Update.</p>
       <ul id="update-list" class="updates"></ul>
     </section>
 
@@ -69,12 +60,51 @@
       <div id="local-marks" class="banner" hidden></div>
       <div id="cards" class="grid"></div>
     </section>
-
-    <section id="links" aria-labelledby="h-links">
-      <h2 id="h-links">Other tools</h2>
-      <div id="link-cards" class="cards"></div>
-    </section>
   </main>
+
+  <div id="backdrop" class="backdrop" hidden></div>
+  <aside id="drawer" class="drawer" aria-label="Menu" aria-hidden="true">
+    <div class="drawer-head">
+      <b>Menu</b>
+      <button type="button" class="x-btn" data-close-drawer aria-label="Close menu">&times;</button>
+    </div>
+    <h3 class="drawer-h">Tools</h3>
+    <button type="button" class="drawer-item" id="open-update">Manual Field Update<span>Add a daily note. Append-only.</span></button>
+    <button type="button" class="drawer-item" id="open-month">Monthly Calendar<span>Full month. Tap a date for its tasks.</span></button>
+    <h3 class="drawer-h">Other tools</h3>
+    <div id="link-cards" class="drawer-links"></div>
+  </aside>
+
+  <dialog id="dlg-update" class="panel" aria-labelledby="h-dlg-update">
+    <div class="panel-head">
+      <h2 id="h-dlg-update">Manual field update <span class="tag">append-only</span></h2>
+      <button type="button" class="x-btn" data-close-dialog aria-label="Close">&times;</button>
+    </div>
+    <form id="update-form" class="update-form">
+      <label>Name <input id="u-author" required maxlength="60" autocomplete="name"></label>
+      <label>Update <textarea id="u-text" required rows="3" maxlength="2000" placeholder="What changed on the bids today"></textarea></label>
+      <div class="row">
+        <button type="submit" class="btn primary">Post update</button>
+        <button type="button" id="copy-updates" class="btn">Copy unsynced updates as JSON</button>
+        <span id="form-status" class="muted" role="status"></span>
+      </div>
+      <p class="muted">New posts are saved in this browser only. Copy them and send to Bid Board to add them to the shared log. Past updates cannot be edited or deleted.</p>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-month" class="panel" aria-labelledby="month-title">
+    <div class="panel-head">
+      <h2 id="month-title">Calendar</h2>
+      <button type="button" class="x-btn" data-close-dialog aria-label="Close">&times;</button>
+    </div>
+    <div class="month-nav">
+      <button type="button" class="btn" id="month-prev" aria-label="Previous month">&lsaquo; Prev</button>
+      <button type="button" class="btn" id="month-today">Today</button>
+      <button type="button" class="btn" id="month-next" aria-label="Next month">Next &rsaquo;</button>
+    </div>
+    <div id="month-grid" class="month-grid" role="grid" aria-labelledby="month-title"></div>
+    <div id="month-detail" class="month-detail" aria-live="polite"></div>
+  </dialog>
 
   <footer>Source: Central Iowa Project Pipeline workbook. Dollar figures are not shown on this board.</footer>
   <script src="app.js"></script>

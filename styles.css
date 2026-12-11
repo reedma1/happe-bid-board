@@ -123,3 +123,45 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 16px
 
 .legend { list-style: none; margin: 0 0 12px; padding: 10px 14px; background: #fff; border: 1px solid #d9dde3; border-left: 4px solid var(--orange); border-radius: 4px; display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 14px; }
 .legend b { color: var(--navy); }
+
+/* menu button + drawer */
+.menu-btn { flex: 0 0 auto; width: 44px; height: 44px; font-size: 24px; line-height: 1; color: #fff; background: transparent; border: 1px solid #4a5f82; border-radius: 6px; cursor: pointer; }
+.menu-btn:hover, .menu-btn:focus-visible { background: var(--navy-2); }
+.backdrop { position: fixed; inset: 0; background: rgba(16, 24, 40, .55); z-index: 40; }
+.drawer { position: fixed; top: 0; left: 0; bottom: 0; width: min(320px, 85vw); background: var(--paper); border-right: 4px solid var(--orange); z-index: 50; padding: 12px 14px 20px; overflow-y: auto; transform: translateX(-100%); visibility: hidden; transition: transform .2s ease, visibility 0s linear .2s; }
+.drawer.open { transform: none; visibility: visible; transition: transform .2s ease, visibility 0s; }
+.drawer-head { display: flex; justify-content: space-between; align-items: center; font-size: 18px; text-transform: uppercase; letter-spacing: .06em; color: var(--navy); }
+.drawer-h { margin: 18px 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.drawer-item { display: block; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--navy); border-radius: 6px; padding: 10px 12px; margin-bottom: 8px; font: inherit; font-weight: 700; color: var(--navy); cursor: pointer; }
+.drawer-item span { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+.drawer-item:hover, .drawer-item:focus-visible { background: #fffaf3; }
+.drawer-links { display: grid; gap: 8px; }
+.x-btn { width: 36px; height: 36px; font-size: 24px; line-height: 1; background: transparent; border: 1px solid var(--line); border-radius: 6px; color: var(--navy); cursor: pointer; }
+
+/* dialogs */
+.panel { width: min(720px, calc(100% - 24px)); max-height: 90vh; overflow-y: auto; border: 0; border-top: 4px solid var(--orange); border-radius: 8px; padding: 14px 16px 18px; background: var(--paper); color: var(--ink); }
+.panel::backdrop { background: rgba(16, 24, 40, .55); }
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.panel-head h2 { margin: 0; flex: 1; }
+
+/* month calendar */
+.month-nav { display: flex; gap: 8px; margin-bottom: 10px; }
+.month-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.month-grid .dow { text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; padding: 2px 0; }
+.day { position: relative; min-height: 52px; background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 4px; text-align: left; font: inherit; color: var(--ink); cursor: pointer; }
+.day.blank { background: transparent; border-color: transparent; cursor: default; }
+.day .num { font-weight: 600; font-size: 14px; }
+.day.today .num { background: var(--orange); color: #fff; border-radius: 999px; padding: 1px 6px; }
+.day.has-events { border-color: var(--navy); background: #eef2f8; }
+.day .dot { position: absolute; right: 4px; bottom: 4px; min-width: 20px; height: 20px; line-height: 20px; text-align: center; font-size: 12px; font-weight: 700; color: #fff; background: var(--navy); border-radius: 999px; }
+.day.selected { outline: 3px solid var(--orange); outline-offset: -1px; }
+.month-detail { margin-top: 12px; }
+.month-detail h3 { margin: 0 0 8px; font-size: 16px; color: var(--navy); }
+.day-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.day-items li { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 6px; padding: 8px 12px; }
+.day-items b { display: block; }
+
+@media (max-width: 560px) {
+  .day { min-height: 44px; padding: 3px; }
+  .day .dot { min-width: 18px; height: 18px; line-height: 18px; font-size: 11px; }
+}
