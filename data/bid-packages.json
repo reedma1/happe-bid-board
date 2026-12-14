@@ -1,0 +1,36 @@
+{
+  "updated_at": "2026-12-14T14:40:00-06:00",
+  "note": "Hand-kept file. Not built from the pipeline workbook, so a workbook refresh does not overwrite it. Dollar amounts are never stored here.",
+  "jobs": [
+    {
+      "project_id": "r4",
+      "name": "Vista Drive Quiznos TI",
+      "gc": "R&R Realty / Icon Construction",
+      "status": "RFPs issued",
+      "pricing_due": "2026-12-18",
+      "rfi_due": "2026-12-21T17:00",
+      "bid_due": "2026-12-22T14:00",
+      "docs": "Notch: 02 - Bidding / Icon Construction VC0042 WDM Tenant Improvement",
+      "notes": "Updated RFPs went out after the Dec 10 pre-bid. On Dec 14 Mark confirmed BP-01 to BP-04 were forwarded to subs. Exact send dates not recorded.",
+      "packages": [
+        { "id": "BP-01", "trade": "Painting", "status": "Issued", "issued": null, "notes": null, "subs": [] },
+        { "id": "BP-02", "trade": null, "status": "Issued", "issued": null, "notes": "Material and labor priced separately.", "subs": [] },
+        { "id": "BP-03", "trade": null, "status": "Issued", "issued": null, "notes": null, "subs": [] },
+        { "id": "BP-04", "trade": "Electrical", "status": "Issued", "issued": null, "notes": null, "subs": [] },
+        { "id": "BP-05", "trade": "Plumbing", "status": "Email scope", "issued": null, "notes": "Scope sent by email, no formal ITB. Send date not recorded.", "subs": [] }
+      ]
+    },
+    {
+      "project_id": "r5",
+      "name": "Arcadia Building Level 3 Tenant Improvement",
+      "gc": "R&R Realty / Icon Construction",
+      "status": "Packages being drafted",
+      "pricing_due": null,
+      "rfi_due": "2026-12-23T17:00",
+      "bid_due": "2026-12-28T17:00",
+      "docs": "Notch: 02 - Bidding / Country Club Arcadia - Level 3 TI",
+      "notes": "Packages to Scott Dec 14, issue to subs Dec 15. Not covered by any package yet: fire alarm, sound masking, card readers.",
+      "packages": []
+    }
+  ]
+}
