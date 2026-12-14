@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T10:54:14-06:00",
+  "generated_at": "2026-12-14T11:14:51-06:00",
   "source": {
     "file": "Central-Iowa-Project-Pipeline.xlsx",
     "sheet": "Pipeline",
@@ -47,7 +47,7 @@
       "row": 5,
       "bucket": "Pursue",
       "name": "Arcadia Building Level 3 Tenant Improvement",
-      "stage": null,
+      "stage": "Already Started",
       "category": null,
       "source": null,
       "due": "2026-12-28T00:00",
@@ -1135,7 +1135,7 @@
       "start": null,
       "end": null,
       "title": "RFPs target issue: Arcadia Building Level 3 Tenant Buildout",
-      "detail": "R&R / Icon Construction. Target date to distribute bid packages.",
+      "detail": "R&R / Icon Construction. Pending: not yet issued (Mark, Dec 14).",
       "source": "Daily Recap",
       "kind": "event"
     },
@@ -1226,6 +1226,13 @@
       "author": "Bid Board (pre-con bot status)",
       "source": "Pre-con bots: Bid Coordinator, Takeoff, Project Scout (status as of Dec 11, 9:03 AM CST)",
       "text": "Vista Drive Quiznos TI (R&R / Icon): Dec 10 walk done and ITBs for BP-01 Painting through BP-04 Electrical were staged, with BP-05 Plumbing as an email scope, and sub pricing due Fri Dec 18. Takeoff quantities were re-verified Dec 10 and BP-02 now asks for material and labor priced separately. RFI cutoff to Icon is Mon Dec 21 at 5:00 PM and bids are due to Icon Tue Dec 22 at 2:00 PM.\nArcadia Building Level 3 TI (R&R / Icon): The full material-type takeoff was completed Dec 11 ahead of the 10:00 AM mandatory walk, and the bid package review flagged open RFI items. Those are the missing HVAC basis-of-design exhibit, TI manual edition and subcontract form, plus fire alarm, sound masking and card readers not covered by any package. RFPs target Mon Dec 14, questions to Icon are due Wed Dec 23 at 5:00 PM, and bids are due Mon Dec 28 at 5:00 PM.\nNew leads: Project Scout has found nothing new since Dec 10 because Dodge and Construction Wire sign-in is not set up yet. A fresh scan was requested today and qualifying projects will be added when they arrive."
+    },
+    {
+      "id": "u-2026-12-14-1114",
+      "ts": "2026-12-14T11:14:51-06:00",
+      "author": "Bid Board (Mark-confirmed)",
+      "source": "Mark Reed via Orchestrator, Dec 14 11:14 AM CST",
+      "text": "Vista Drive Quiznos TI (R&R / Icon): Mark confirmed he forwarded the ITBs to subs, so BP-01 through BP-04 went out. They were sent/distributed, not just staged.\nArcadia Building Level 3 TI (R&R / Icon): The pre-bid walk is done. The RFPs have not gone out yet and are pending. Stage set to Already Started."
     }
   ],
   "links": [
