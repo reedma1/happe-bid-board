@@ -52,9 +52,24 @@
         <li><b>All:</b> every project shown on this board.</li>
       </ul>
       <div id="bucket-tabs" class="tabs" role="tablist" aria-label="Board bucket"></div>
+      <div class="source-bar">
+        <span class="src-label">Source:</span>
+        <div id="source-filter" class="chips" role="group" aria-label="Filter by lead source"></div>
+      </div>
       <div class="toolbar">
         <input id="search" type="search" placeholder="Search project, city, category" aria-label="Search projects">
         <div id="stage-filter" class="chips" role="group" aria-label="Filter by stage"></div>
+      </div>
+      <div id="edit-tools" hidden>
+        <button type="button" class="btn" id="add-job-btn" aria-expanded="false" aria-controls="add-job-form">+ Add new job</button>
+        <form id="add-job-form" class="edit-form" hidden novalidate>
+          <label>Project title <input name="title" maxlength="200" required></label>
+          <label>Description / info <textarea name="description" rows="2" maxlength="2000"></textarea></label>
+          <label>Bid date <input name="bid_date" type="date"></label>
+          <label>Web link <input name="link" type="url" maxlength="500" placeholder="https://"></label>
+          <label>Source <select name="source" required><option value="">Pick a source</option><option>Dodge Direct</option><option>Construction Wire</option><option>Organic</option></select></label>
+          <div class="row"><button type="submit" class="btn primary">Add job</button> <span class="edit-status" role="status"></span></div>
+        </form>
       </div>
       <p id="board-count" class="muted"></p>
       <div id="local-marks" class="banner" hidden></div>
