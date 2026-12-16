@@ -350,6 +350,7 @@
       el("span", { class: subs.length && got === subs.length ? "ok" : "", text: got + " / " + subs.length })
     ]);
     var body = el("div", { class: "pkg-body" });
+    if (bp.scope) body.appendChild(el("p", { text: "Scope: " + bp.scope }));
     if (bp.notes) body.appendChild(el("p", { text: bp.notes }));
     var list = el("ul", { class: "pkg-subs" });
     if (!subs.length) list.appendChild(el("li", { class: "muted", text: "No subs recorded for this package." }));
