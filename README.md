@@ -40,6 +40,7 @@ The repo root is the GitHub Pages root. Anything committed here can be fetched f
 | `cloudflare/` | `make_deploy.py` and `deploy_body.js` (generate `_worker.js` and the deploy payload), the generated `_worker.js`, and setup notes. The generated `deploy_code.js` payload is not committed; regenerate it. |
 | `docs/ARCHITECTURE.md` | How the board is built: data sources, build, hosts, D1 store, API, editor mapping. |
 | `docs/OPERATIONS.md` | How it is run: the 9 AM weekday refresh, pulling D1 edits, redeploying Cloudflare, checks and tests, hard rules, open items. |
+| `docs/ESTIMATING.md` | Draft estimating process for active bids: job folder, bid tracker, leveling sheet, owner estimate, logs, and how they tie to the board. |
 
 On the build box the working copy is `/workspace/bid-board/`. There the source JSON files live in `data/`, next to the generated `board-data.json`, because the scripts read `data/`. The pipeline workbook copy is in `source/` on the box and is **not** in this repo (it has an estimated-value column and a contacts sheet).
 
