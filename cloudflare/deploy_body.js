@@ -1,0 +1,18 @@
+  const P = `/accounts/${accountId}/pages/projects/happe-bid-board`;
+  const access = (await cloudflare.request({ method: 'GET', path: `/accounts/${accountId}/access/apps` })).result || [];
+  const app = access.find(a => a.name === 'Happe Bid Board');
+  const hosts = app ? (app.destinations || []).map(d => d.uri) : [];
+  if (!hosts.includes('happe-bid-board.pages.dev') || !hosts.includes('*.happe-bid-board.pages.dev')) throw new Error('Access app missing or not covering both hosts; refusing to upload');
+  const jwt = (await cloudflare.request({ method: 'GET', path: `${P}/upload-token` })).result.jwt;
+  const auth = { Authorization: `Bearer ${jwt}` };
+  const hashes = assets.map(a => a.key);
+  const missing = (await cloudflare.request({ method: 'POST', path: '/pages/assets/check-missing', headers: auth, body: { hashes } })).result;
+  const todo = assets.filter(a => missing.includes(a.key));
+  if (todo.length) await cloudflare.request({ method: 'POST', path: '/pages/assets/upload', headers: auth, body: todo });
+  await cloudflare.request({ method: 'POST', path: '/pages/assets/upsert-hashes', headers: auth, body: { hashes } });
+  const form = new FormData();
+  form.append('manifest', JSON.stringify(manifest));
+  form.append('branch', 'main');
+  form.append('_worker.js', new Blob([worker], { type: 'application/javascript+module' }), '_worker.js');
+  const d = (await cloudflare.request({ method: 'POST', path: `${P}/deployments`, body: form })).result;
+  return { uploaded: todo.length, total: assets.length, id: d.id, short_id: d.short_id, url: d.url, aliases: d.aliases, environment: d.environment, stage: d.latest_stage && d.latest_stage.status, uses_functions: d.uses_functions };

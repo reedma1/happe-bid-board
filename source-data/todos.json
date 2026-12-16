@@ -1,0 +1,54 @@
+[
+  {
+    "id": "t-2026-12-15-01",
+    "title": "Review Arcadia bid packages",
+    "assignee": "Mark",
+    "done": false,
+    "created_ts": "2026-12-15T12:30:00-06:00",
+    "comments": [
+      {
+        "ts": "2026-12-15T12:30:00-06:00",
+        "author": "Bid Board",
+        "text": "Mark + Scott review early afternoon Dec 15."
+      }
+    ]
+  },
+  {
+    "id": "t-2026-12-15-02",
+    "title": "Issue Arcadia GC + flooring bid packages",
+    "assignee": "Mark",
+    "done": false,
+    "created_ts": "2026-12-15T12:30:00-06:00",
+    "comments": [
+      {
+        "ts": "2026-12-15T12:30:00-06:00",
+        "author": "Bid Board",
+        "text": "Target: end of day Dec 15."
+      }
+    ]
+  },
+  {
+    "id": "t-2026-12-15-03",
+    "title": "First-round follow-up on Quiznos RFPs",
+    "assignee": "Mark",
+    "done": false,
+    "created_ts": "2026-12-15T12:30:00-06:00",
+    "comments": []
+  },
+  {
+    "id": "t-2026-12-15-04",
+    "title": "Update BD brochure and send to print",
+    "assignee": "TBD",
+    "done": false,
+    "created_ts": "2026-12-15T12:30:00-06:00",
+    "comments": []
+  },
+  {
+    "id": "t-2026-12-15-05",
+    "title": "Expand future-state objectives with Scott",
+    "assignee": "Mark",
+    "done": false,
+    "created_ts": "2026-12-15T12:30:00-06:00",
+    "comments": []
+  }
+]
