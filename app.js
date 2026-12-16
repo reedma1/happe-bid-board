@@ -6,8 +6,11 @@
   var KEY_UPDATES = "bidboard.updates.v1";
   var KEY_AUTHOR = "bidboard.author.v1";
   var KEY_STAGES = "bidboard.stagemarks.v1";
+  var KEY_PKG = "bidboard.pkgmarks.v1";
+  var QUOTE_STATES = ["Received", "Declined"];
 
   var data = null;
+  var pkgData = { jobs: [] };
   var state = { tab: "Active", stage: "All", source: "All", query: "" };
   var SOURCES = ["Dodge Direct", "Construction Wire", "Organic"];
   var memory = {}; // fallback if localStorage is blocked (some Teams iframes)
@@ -352,6 +355,162 @@
     box.appendChild(c);
   }
 
+  // ---------- bid packages ----------
+  // Shared data comes from data/bid-packages.json. Subs added here and quote marks live in this browser
+  // (same model as stage marks) until copied and folded into the shared file.
+  function fmtDay(s) {
+    var t = new Date(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)));
+    var d = t.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+    return s.length > 10 ? d + " " + fmtClock(s.slice(11, 16)) : d;
+  }
+
+  function dateFlag(s, now) {
+    return s ? flag(countdown({ due: s, due_precision: s.length > 10 ? "time" : "date" }, now)) : null;
+  }
+
+  function pkgKey(job, bp) { return job.project_id + "|" + bp.id; }
+
+  function pkgMarks() { return store(KEY_PKG) || {}; }
+
+  function editMarks(key, fn) {
+    var all = pkgMarks();
+    var m = all[key] || { added: [], quotes: {} };
+    fn(m);
+    if (!m.added.length && !Object.keys(m.quotes).length) delete all[key]; else all[key] = m;
+    store(KEY_PKG, all);
+    renderPackages();
+  }
+
+  function subsFor(job, bp, marks) {
+    var m = marks[pkgKey(job, bp)] || { added: [], quotes: {} };
+    var shared = (bp.subs || []).map(function (s) { return Object.assign({ local: false }, s); });
+    var local = m.added.map(function (s) { return Object.assign({ local: true }, s); });
+    return shared.concat(local).map(function (s) {
+      var lq = m.quotes[s.name];
+      return Object.assign({}, s, { quoteShown: lq || s.quote || null, quoteLocal: !!lq });
+    });
+  }
+
+  function renderPackages() {
+    var now = nowCT();
+    var marks = pkgMarks();
+    var box = $("pkg-jobs");
+    box.textContent = "";
+    var active = {};
+    data.projects.forEach(function (p) { if (ACTIVE.indexOf(p.bucket) >= 0) active[p.id] = p; });
+    var jobs = pkgData.jobs.filter(function (j) { return active[j.project_id]; });
+    if (!jobs.length) { box.appendChild(el("div", { class: "empty", text: "No bid packages tracked for active bids yet." })); }
+    jobs.forEach(function (job) { box.appendChild(pkgJob(job, active[job.project_id], now, marks)); });
+    renderPkgLocal(marks);
+  }
+
+  function pkgJob(job, proj, now, marks) {
+    var pk = job.packages || [];
+    var invited = 0, quoted = 0;
+    var rows = pk.map(function (bp) {
+      var subs = subsFor(job, bp, marks);
+      var got = subs.filter(function (s) { return s.quoteShown === "Received"; }).length;
+      invited += subs.length; quoted += got;
+      return pkgRow(job, bp, subs, got);
+    });
+
+    var dates = el("div", { class: "pkg-dates" });
+    [["Sub pricing due", job.pricing_due], ["RFI cutoff", job.rfi_due], ["Bid due", job.bid_due]].forEach(function (kv) {
+      var d = el("span", { class: "pkg-date" }, [el("span", { class: "l", text: kv[0] }), el("b", { text: kv[1] ? fmtDay(kv[1]) : "TBD" })]);
+      var f = dateFlag(kv[1], now);
+      if (f) d.appendChild(f);
+      dates.appendChild(d);
+    });
+
+    var head = el("div", { class: "pkg-head" }, [
+      el("h3", { text: job.name || proj.name }),
+      el("span", { class: "pkg-status", text: job.status || "Not set" })
+    ]);
+    var meta = el("div", { class: "meta", text: [job.gc, job.docs].filter(Boolean).join(" | ") });
+    var tally = el("div", { class: "pkg-tally", text: pk.length + " package" + (pk.length === 1 ? "" : "s") + " | " + invited + " sub" + (invited === 1 ? "" : "s") + " invited | " + quoted + " quote" + (quoted === 1 ? "" : "s") + " received" });
+
+    var kids = [head, meta, dates, tally];
+    if (job.notes) kids.push(el("p", { class: "pkg-notes", text: job.notes }));
+    if (pk.length) {
+      kids.push(el("div", { class: "pkg-table" }, [
+        el("div", { class: "pkg-tr pkg-th" }, ["Package", "Trade", "Status", "Subs", "Quotes"].map(function (h) { return el("span", { text: h }); }))
+      ].concat(rows)));
+    } else {
+      kids.push(el("div", { class: "empty", text: "No packages entered yet." }));
+    }
+    return el("article", { class: "pkg-job" }, kids);
+  }
+
+  function pkgRow(job, bp, subs, got) {
+    var summary = el("summary", { class: "pkg-tr" }, [
+      el("b", { text: bp.id }),
+      el("span", { class: bp.trade ? "" : "todo", text: bp.trade || "Trade not recorded" }),
+      el("span", { text: bp.status + (bp.issued ? " " + fmtDay(bp.issued) : "") }),
+      el("span", { text: String(subs.length) }),
+      el("span", { class: subs.length && got === subs.length ? "ok" : "", text: got + " / " + subs.length })
+    ]);
+    var body = el("div", { class: "pkg-body" });
+    if (bp.scope) body.appendChild(el("p", { text: "Scope: " + bp.scope }));
+    if (bp.notes) body.appendChild(el("p", { text: bp.notes }));
+    var list = el("ul", { class: "pkg-subs" });
+    if (!subs.length) list.appendChild(el("li", { class: "muted", text: "No subs recorded for this package." }));
+    subs.forEach(function (s) {
+      var li = el("li", { class: s.local ? "local" : "" }, [
+        el("span", { class: "who", text: s.name + (s.invited ? " (invited " + fmtDay(s.invited) + ")" : "") + (s.local ? " *" : "") })
+      ]);
+      QUOTE_STATES.forEach(function (q) {
+        var b = el("button", { class: "stage" + (s.quoteShown === q ? (s.quoteLocal ? " local" : " src") : ""), type: "button", "aria-pressed": String(s.quoteShown === q), text: q });
+        b.addEventListener("click", function () {
+          editMarks(pkgKey(job, bp), function (m) { if (m.quotes[s.name] === q) delete m.quotes[s.name]; else m.quotes[s.name] = q; });
+        });
+        li.appendChild(b);
+      });
+      if (s.local) {
+        var rm = el("button", { class: "x-btn small", type: "button", "aria-label": "Remove " + s.name, text: "×" });
+        rm.addEventListener("click", function () {
+          editMarks(pkgKey(job, bp), function (m) {
+            m.added = m.added.filter(function (a) { return a.name !== s.name; });
+            delete m.quotes[s.name];
+          });
+        });
+        li.appendChild(rm);
+      }
+      list.appendChild(li);
+    });
+    body.appendChild(list);
+
+    var input = el("input", { type: "text", maxlength: "80", placeholder: "Sub company name", "aria-label": "Add sub to " + bp.id });
+    var add = el("form", { class: "pkg-add" }, [input, el("button", { class: "btn", type: "submit", text: "Add invited sub" })]);
+    add.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = input.value.trim();
+      if (!name || subs.some(function (s) { return s.name.toLowerCase() === name.toLowerCase(); })) return;
+      var key = pkgKey(job, bp);
+      editMarks(key, function (m) { m.added.push({ name: name, invited: nowCT().date }); });
+      openPkg = key;
+    });
+    body.appendChild(add);
+
+    var det = el("details", { class: "pkg-pkg", "data-key": pkgKey(job, bp) }, [summary, body]);
+    if (openPkg === pkgKey(job, bp)) det.open = true;
+    det.addEventListener("toggle", function () { if (det.open) openPkg = pkgKey(job, bp); });
+    return det;
+  }
+
+  var openPkg = null;
+
+  function renderPkgLocal(marks) {
+    var box = $("pkg-local");
+    var n = Object.keys(marks).length;
+    box.textContent = "";
+    box.hidden = !n;
+    if (!n) return;
+    box.appendChild(document.createTextNode(n + " package" + (n === 1 ? "" : "s") + " with subs or quote marks saved in this browser only. "));
+    var b = el("button", { class: "btn", type: "button", text: "Copy as JSON" });
+    b.addEventListener("click", function () { copy(JSON.stringify(marks, null, 2), b); });
+    box.appendChild(b);
+  }
+
   // ---------- updates (append-only: no edit/delete anywhere) ----------
   function localUpdates() { return store(KEY_UPDATES) || []; }
 
@@ -553,6 +712,7 @@
     renderStageFilter();
     renderSourceFilter();
     renderBoard();
+    renderPackages();
     renderUpdates();
     renderLinks();
     wireUpdateForm();
@@ -562,6 +722,13 @@
 
   fetch("data/board-data.json", { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(function (d) { data = d; start(); })
+    .then(function (d) {
+      data = d;
+      // Package file is optional: the board still loads if it is missing.
+      return fetch("data/bid-packages.json", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : { jobs: [] }; })
+        .catch(function () { return { jobs: [] }; })
+        .then(function (p) { pkgData = p; start(); });
+    })
     .catch(function (e) { fail("Could not load data/board-data.json (" + e.message + ")."); });
 })();

@@ -1,0 +1,80 @@
+{
+  "updated_at": "2026-12-16T09:15:00-06:00",
+  "note": "Hand-kept file. Not built from the pipeline workbook, so a workbook refresh does not overwrite it. Dollar amounts are never stored here.",
+  "jobs": [
+    {
+      "project_id": "r4",
+      "name": "Vista Drive Quiznos TI",
+      "gc": "R&R Realty / Icon Construction",
+      "status": "RFPs issued",
+      "pricing_due": "2026-12-18",
+      "rfi_due": "2026-12-21T17:00",
+      "bid_due": "2026-12-22T14:00",
+      "docs": "Notch: 02 - Bidding / Icon Construction VC0042 WDM Tenant Improvement",
+      "notes": "RFP Rev 12/10/2026 for BP-01 to BP-04, bids due to Happe Fri Dec 18. On Dec 14 Mark confirmed BP-01 to BP-04 were forwarded to subs. Exact send dates not recorded. Construction start Mon Mar 1, 2027 (anticipated). Base bids are after-hours.",
+      "packages": [
+        {
+          "id": "BP-01",
+          "trade": "Painting",
+          "status": "Issued",
+          "issued": null,
+          "notes": "Alternate: full BOH 103 skim coat. Stop work and notify Happe if grab bar backing is missing.",
+          "subs": [],
+          "scope": "Remove vinyl wallcovering and FOH wall graphics, wall prep, PT-1 field paint, restroom moisture-resistant paint, PT-2 black chair rail, restroom accessory remove and reinstall.",
+          "rfp": "RFP Rev 12/10/2026"
+        },
+        {
+          "id": "BP-02",
+          "trade": "Acoustical Ceilings",
+          "status": "Issued",
+          "issued": null,
+          "notes": "Material and labor priced separately.",
+          "subs": [],
+          "scope": "Demo existing tile and grid, new uniform 2x4 frost tile and 15/16\" grid in all seven spaces, drop in new diffusers and exhaust covers, secure ductwork to structure.",
+          "rfp": "RFP Rev 12/10/2026"
+        },
+        {
+          "id": "BP-03",
+          "trade": "Flooring & Tile",
+          "status": "Issued",
+          "issued": null,
+          "notes": "CT-1 product not picked yet (tenant spec). Furniture moves priced as a separate line.",
+          "subs": [],
+          "scope": "Demo tile and VCT, scrape adhesive, floor prep, new 24x24 CT-1 tile and CT-1 base in all seven spaces, CT-1 wrap of the drink-station toe kick. No tile in the cooler areas.",
+          "rfp": "RFP Rev 12/10/2026"
+        },
+        {
+          "id": "BP-04",
+          "trade": "Electrical",
+          "status": "Issued",
+          "issued": null,
+          "notes": "Emergency and exit lighting excluded. Reduced fixture count may be offered as VE.",
+          "subs": [],
+          "scope": "Safe-off and remove existing fixtures, new 2x4 Columbia LCAT24 LED troffers on existing circuits, remove and reinstall ceiling low-voltage and fire alarm devices.",
+          "rfp": "RFP Rev 12/10/2026"
+        },
+        {
+          "id": "BP-05",
+          "trade": "Plumbing",
+          "status": "Email scope",
+          "issued": null,
+          "notes": "Scope sent by email, no formal ITB. Send date not recorded.",
+          "subs": [],
+          "scope": "Toilet pull and reset, BOH sink disconnect and reconnect (per the BP-01 scope splits)."
+        }
+      ]
+    },
+    {
+      "project_id": "r5",
+      "name": "Arcadia Building Level 3 Tenant Improvement",
+      "gc": "R&R Realty / Icon Construction",
+      "status": "Packages being drafted",
+      "pricing_due": null,
+      "rfi_due": "2026-12-23T17:00",
+      "bid_due": "2026-12-28T17:00",
+      "docs": "Notch: 02 - Bidding / Country Club Arcadia - Level 3 TI",
+      "notes": "Packages to Scott Dec 14, issue to subs Dec 15. Not covered by any package yet: fire alarm, sound masking, card readers.",
+      "packages": []
+    }
+  ]
+}

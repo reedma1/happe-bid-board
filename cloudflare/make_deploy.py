@@ -34,7 +34,7 @@ export default {
 
 TYPES = {"html": "text/html", "js": "application/javascript", "css": "text/css", "json": "application/json", "png": "image/png"}
 assets, manifest = [], {}
-for f in ["index.html", "app.js", "styles.css", "data/board-data.json", "assets/logo.png"]:
+for f in ["index.html", "app.js", "styles.css", "data/board-data.json", "data/bid-packages.json", "assets/logo.png"]:
     b64 = base64.b64encode((ROOT / "publish" / f).read_bytes()).decode()
     ext = Path(f).suffix[1:]
     h = blake3.blake3((b64 + ext).encode()).hexdigest()[:32]  # same hash wrangler uses for Pages assets

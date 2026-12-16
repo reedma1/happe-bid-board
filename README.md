@@ -13,7 +13,8 @@ Top to bottom:
 2. **Field Updates**: the 3 newest updates. Older ones sit behind "Show earlier updates (N)".
 3. **To-Do**: checkbox, task, assignee (Mark, Scott, Tim or TBD), and comments with author and time.
 4. **Look-Ahead**: upcoming calendar items.
-5. **Bid Board**: project cards with clickable progress stages, source filter chips (Dodge Direct, Construction Wire, Organic) and a Pursue / Potential / Pass interest toggle on each card.
+5. **Bid packages**: per active bid, its packages, trade, scope, subs invited and quote status (no dollars). From `data/bid-packages.json`.
+6. **Bid Board**: project cards with clickable progress stages, source filter chips (Dodge Direct, Construction Wire, Organic) and a Pursue / Potential / Pass interest toggle on each card.
 
 The hamburger menu (top left) opens a sidebar with a manual field update form, a monthly calendar, and links to Other Tools (Post-Mortem Agent and Live Pricing Directory; links pending).
 Pass and Closed-Lost projects are kept in the data but hidden on the board.
@@ -54,3 +55,9 @@ python3 scripts/verify_render.py        # local render checks
 ```
 
 See `docs/OPERATIONS.md` for the full flow.
+
+## Bid packages
+
+`data/bid-packages.json` drives the Bid packages section: per active (Pursue) job, its packages, subs invited and quote status. It is hand-kept and separate from `board-data.json`, so a workbook refresh never overwrites it. Link a job to the board with `project_id` (the project's `id` in `board-data.json`). No dollar amounts.
+
+Subs added and quote marks made on the page save in that browser only. Use "Copy as JSON" and fold them into the file to share them.

@@ -50,7 +50,7 @@ Optional: `python3 scripts/sync_workbook.py` writes the effective state to `sour
 
 ## Redeploying Cloudflare
 
-1. Build, then copy the site files into `publish/` (`index.html`, `app.js`, `styles.css`, `assets/logo.png`, `data/board-data.json`).
+1. Build, then copy the site files into `publish/` (`index.html`, `app.js`, `styles.css`, `assets/logo.png`, `data/board-data.json`, `data/bid-packages.json`).
 2. `pip install blake3` if it is not available (the generator uses it for Pages asset hashes; on the box a copy sits in `cloudflare/tools/py`).
 3. `python3 cloudflare/make_deploy.py` regenerates `cloudflare/_worker.js` and `cloudflare/deploy_code.js`.
 4. Run the contents of `cloudflare/deploy_code.js` as the `code` of the Cloudflare `execute` tool. It checks that the Access app covers both pages.dev hosts before uploading, uploads changed assets, and creates a production deployment with `_worker.js`.
