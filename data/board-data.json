@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T11:14:51-06:00",
+  "generated_at": "2026-12-15T09:40:57-06:00",
   "source": {
     "file": "Central-Iowa-Project-Pipeline.xlsx",
     "sheet": "Pipeline",
@@ -29,9 +29,9 @@
       "stage": "Action Required",
       "category": "Retail / Commercial",
       "source": null,
-      "due": "2026-12-22T00:00",
-      "due_label": "Tue Dec 22, 2026",
-      "due_precision": "date",
+      "due": "2026-12-22T14:00",
+      "due_label": "Tue Dec 22, 2026 2:00 PM",
+      "due_precision": "datetime",
       "plans": null,
       "gc_access": null,
       "city": null,
@@ -40,7 +40,37 @@
       "scope": null,
       "intel": "12/10: Current focus project via R&R / Icon Construction. Vista Drive Quiznos TI refresh, due Dec 22, 2026.",
       "last_updated": "2026-12-10",
-      "link": "https://www.constructionwire.com/Client/Report/Details/3967642?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3967642?reporttypeid=1",
+      "est_start": null,
+      "wb_bucket": "Pursue",
+      "source_group": "Organic",
+      "milestones": [
+        {
+          "label": "Pre-bid walk (done)",
+          "date": "2026-12-10",
+          "start": "07:30"
+        },
+        {
+          "label": "Happe sub pricing due",
+          "date": "2026-12-18",
+          "start": null
+        },
+        {
+          "label": "Questions due",
+          "date": "2026-12-21",
+          "start": "17:00"
+        },
+        {
+          "label": "ICON proposal to owner",
+          "date": "2026-12-28",
+          "start": null
+        },
+        {
+          "label": "Anticipated award",
+          "date": "2027-01-11",
+          "start": null
+        }
+      ]
     },
     {
       "id": "r5",
@@ -50,9 +80,9 @@
       "stage": "Already Started",
       "category": null,
       "source": null,
-      "due": "2026-12-28T00:00",
-      "due_label": "Mon Dec 28, 2026",
-      "due_precision": "date",
+      "due": "2026-12-28T17:00",
+      "due_label": "Mon Dec 28, 2026 5:00 PM",
+      "due_precision": "datetime",
       "plans": null,
       "gc_access": null,
       "city": null,
@@ -61,7 +91,42 @@
       "scope": null,
       "intel": "12/10: Pre-bid meeting Fri, Dec 11, 2026 at 10:00 AM (Mark Reed in attendance). Second R&R Realty / Icon Construction focus project — stage, category, and contact details still needed.",
       "last_updated": "2026-12-10",
-      "link": null
+      "link": null,
+      "est_start": null,
+      "wb_bucket": "Pursue",
+      "source_group": "Organic",
+      "milestones": [
+        {
+          "label": "Mandatory pre-bid walk (done)",
+          "date": "2026-12-11",
+          "start": "10:00"
+        },
+        {
+          "label": "RFPs target issue",
+          "date": "2026-12-14",
+          "start": null
+        },
+        {
+          "label": "RFPs target issue",
+          "date": "2026-12-15",
+          "start": "17:00"
+        },
+        {
+          "label": "Questions due",
+          "date": "2026-12-23",
+          "start": "17:00"
+        },
+        {
+          "label": "ICON proposal to owner",
+          "date": "2026-12-31",
+          "start": null
+        },
+        {
+          "label": "Anticipated award",
+          "date": "2027-01-11",
+          "start": null
+        }
+      ]
     },
     {
       "id": "r9",
@@ -72,7 +137,7 @@
       "category": "School / Education",
       "source": "ConstructionWire",
       "due": null,
-      "due_label": "Nov 2027 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, public, no bid date yet",
@@ -82,7 +147,11 @@
       "scope": "New softball press box, restroom and concession building.",
       "intel": "Pitch with Cornell. CW update 11/11/26: architect is 10Fold Architecture, start 11/2027, no bid date yet. Tagged Pursue per Scott Swacker 11/23/26.",
       "last_updated": "2026-11-23",
-      "link": null
+      "link": null,
+      "est_start": "Est. start Nov 2027",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r10",
@@ -93,7 +162,7 @@
       "category": "Multifamily / Mixed-Use",
       "source": "ConstructionWire (following)",
       "due": null,
-      "due_label": "Mar 2027 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, no GC listed",
@@ -103,7 +172,11 @@
       "scope": "4-story, two-building, 50-unit affordable apartments on former Econo Lodge site. 10841 Douglas Ave.",
       "intel": "Urbandale council approved development agreement 7/20/26.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3966255?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3966255?reporttypeid=1",
+      "est_start": "Est. start Mar 2027 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r11",
@@ -114,7 +187,7 @@
       "category": "School / Education",
       "source": "ConstructionWire",
       "due": null,
-      "due_label": "May 2027 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, public, no bid date yet",
@@ -124,7 +197,11 @@
       "scope": "Bathroom remodel in Stack H of Friley Residence Hall.",
       "intel": "In design as of Aug 2025.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3928434?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3928434?reporttypeid=1",
+      "est_start": "Est. start May 2027 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r12",
@@ -135,7 +212,7 @@
       "category": "School / Education",
       "source": "ConstructionWire (following)",
       "due": null,
-      "due_label": "May 2027 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, no GC listed",
@@ -145,7 +222,11 @@
       "scope": "New charter school for about 1,150 students plus renovation of the historic Nagle one-room schoolhouse. 2605 SW Oralabor Rd.",
       "intel": "Opening targeted 2027-28 or 2028-29 school year.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3812680?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3812680?reporttypeid=1",
+      "est_start": "Est. start May 2027 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r13",
@@ -156,7 +237,7 @@
       "category": "School / Education",
       "source": "ConstructionWire",
       "due": null,
-      "due_label": "Jun 2027 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, public, no bid date yet",
@@ -166,7 +247,11 @@
       "scope": "Six kindergarten classrooms, 4,845 SF, plus 319 SF office.",
       "intel": null,
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3961209?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3961209?reporttypeid=1",
+      "est_start": "Est. start Jun 2027 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r14",
@@ -177,7 +262,7 @@
       "category": "Multifamily / Mixed-Use",
       "source": "ConstructionWire (following)",
       "due": null,
-      "due_label": "Jun 2027 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Developer is GC",
@@ -187,7 +272,11 @@
       "scope": "Phased mixed-use, 372 apartments, 128-room hotel, retail and restaurant.",
       "intel": "Ames still negotiating master developer agreements 10/20/26.",
       "last_updated": null,
-      "link": null
+      "link": null,
+      "est_start": "Est. start Jun 2027 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r15",
@@ -198,7 +287,7 @@
       "category": "Government / Public",
       "source": "ConstructionWire",
       "due": null,
-      "due_label": "Jul 2027 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, public, no bid date yet",
@@ -208,7 +297,11 @@
       "scope": "8,090 SF library addition. 1600 W Broadway.",
       "intel": "In city 5-year CIP. Last update 2024, stale.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/2968476?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/2968476?reporttypeid=1",
+      "est_start": "Est. start Jul 2027 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r16",
@@ -219,7 +312,7 @@
       "category": "School / Education",
       "source": "ConstructionWire",
       "due": null,
-      "due_label": "Jul 2027 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, public, no bid date yet",
@@ -229,7 +322,11 @@
       "scope": "16-classroom addition.",
       "intel": "Part of DMPS facilities plan. Last update Apr 2025, stale.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3696641?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3696641?reporttypeid=1",
+      "est_start": "Est. start Jul 2027 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r17",
@@ -240,7 +337,7 @@
       "category": "School / Education",
       "source": "ConstructionWire",
       "due": null,
-      "due_label": "Jul 2027 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, public, no bid date yet",
@@ -250,7 +347,11 @@
       "scope": "Classroom addition, life safety corrections, door hardware, exterior security.",
       "intel": "Last update Apr 2025, stale.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3770766?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3770766?reporttypeid=1",
+      "est_start": "Est. start Jul 2027 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r18",
@@ -261,7 +362,7 @@
       "category": "School / Education",
       "source": "ConstructionWire",
       "due": null,
-      "due_label": "Jul 2027 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, public, no bid date yet",
@@ -271,7 +372,11 @@
       "scope": "6,000 SF addition, casework, ceiling tile and door hardware work.",
       "intel": "Last update Apr 2025, stale.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3771209?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3771209?reporttypeid=1",
+      "est_start": "Est. start Jul 2027 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r19",
@@ -282,7 +387,7 @@
       "category": "Multifamily / Mixed-Use",
       "source": "ConstructionWire (following)",
       "due": null,
-      "due_label": "Jul 2027 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, no GC listed",
@@ -292,7 +397,11 @@
       "scope": "46 independent living apartments in a retirement community. Same campus as a skilled nursing building, so near medical.",
       "intel": "Certificate of Need filed 9/17/26.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3771042?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3771042?reporttypeid=1",
+      "est_start": "Est. start Jul 2027 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r20",
@@ -303,7 +412,7 @@
       "category": "Hospitality",
       "source": "ConstructionWire (following)",
       "due": null,
-      "due_label": "Jul 2027 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, no GC listed",
@@ -313,7 +422,11 @@
       "scope": "Renovate 66-room hotel and rebrand to Holiday Inn Express or similar.",
       "intel": "About 55 miles east.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3966044?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3966044?reporttypeid=1",
+      "est_start": "Est. start Jul 2027 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r21",
@@ -324,7 +437,7 @@
       "category": "School / Education",
       "source": "ConstructionWire",
       "due": null,
-      "due_label": "Aug 2027 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, public, no bid date yet",
@@ -334,7 +447,11 @@
       "scope": "Atanasoff Hall renovation.",
       "intel": "Contact details not pulled.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3933807?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3933807?reporttypeid=1",
+      "est_start": "Est. start Aug 2027 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r22",
@@ -345,7 +462,7 @@
       "category": "Multifamily / Mixed-Use",
       "source": "ConstructionWire (following)",
       "due": null,
-      "due_label": "Aug 2027 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, no GC listed",
@@ -355,7 +472,11 @@
       "scope": "Restore a 4-story, 60-unit apartment building. 1519 Grand Ave.",
       "intel": "Followed up Nov 2026: going to the Simonson group. Earlier: preliminary planning and design as of 9/28/26.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3835318?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3835318?reporttypeid=1",
+      "est_start": "Est. start Aug 2027 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r23",
@@ -366,7 +487,7 @@
       "category": "Government / Public",
       "source": "ConstructionWire",
       "due": null,
-      "due_label": "Oct 2027 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "CM at Risk, proposals collected",
@@ -376,7 +497,11 @@
       "scope": "New police and fire station, 10,000 to 25,000 SF. 415 River St.",
       "intel": "CMAR proposals collected as of 9/8/26. Check if CM selected.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3955032?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3955032?reporttypeid=1",
+      "est_start": "Est. start Oct 2027 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r24",
@@ -387,7 +512,7 @@
       "category": "Church / Nonprofit",
       "source": "ConstructionWire",
       "due": null,
-      "due_label": "Oct 2027 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, no GC listed",
@@ -397,7 +522,11 @@
       "scope": "New 10,000 SF art center with classrooms, pottery studios, gallery and community room. 315 SW Cherry St.",
       "intel": null,
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3812795?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3812795?reporttypeid=1",
+      "est_start": "Est. start Oct 2027 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r25",
@@ -408,7 +537,7 @@
       "category": "Government / Public",
       "source": "ConstructionWire",
       "due": null,
-      "due_label": "Nov 2027 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, public, no bid date yet",
@@ -418,7 +547,11 @@
       "scope": "New police department.",
       "intel": "Contact details not pulled.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3968429?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3968429?reporttypeid=1",
+      "est_start": "Est. start Nov 2027 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r26",
@@ -439,7 +572,11 @@
       "scope": "New 26,000 SF grocery store, part of Gray's Landing. 200 SW 16th St.",
       "intel": "City says development plat approved 11/13/26. No formal plan for this building yet. CW 11/13/26: city approved preliminary plat, no formal plan submitted yet.",
       "last_updated": "2026-11-23",
-      "link": "https://www.constructionwire.com/Client/Report/Details/3939509?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3939509?reporttypeid=1",
+      "est_start": null,
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r27",
@@ -460,7 +597,11 @@
       "scope": "New McDonald's on a 0.86-acre site.",
       "intel": "Outside 60 miles. Preliminary plan submitted.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3780889?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3780889?reporttypeid=1",
+      "est_start": null,
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r28",
@@ -481,7 +622,11 @@
       "scope": "225 units over five buildings, 15 affordable. 14350 Waterford Rd.",
       "intel": "Urbandale approved site plan and plats 9/28/26.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3956818?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3956818?reporttypeid=1",
+      "est_start": null,
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r29",
@@ -502,7 +647,11 @@
       "scope": "61-unit townhome community, 843 to 1,383 SF units. 908 N US Hwy 69.",
       "intel": "Interest list open as of 9/1/26.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3954786?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3954786?reporttypeid=1",
+      "est_start": null,
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r30",
@@ -523,7 +672,11 @@
       "scope": "3-story, 42-unit affordable apartments. NW 110th Ave and Hwy 17.",
       "intel": "Plans under city review as of 8/27/26.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3946102?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3946102?reporttypeid=1",
+      "est_start": null,
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r31",
@@ -544,7 +697,11 @@
       "scope": "5-story mixed-use, 160 units, 7,000 SF retail. 900 Vine St.",
       "intel": "Same developer as University of Commerce.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3944369?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3944369?reporttypeid=1",
+      "est_start": null,
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r32",
@@ -565,7 +722,11 @@
       "scope": "142-room hotel with 30,000 SF conference center in The Grand Experience district.",
       "intel": "Overall district construction expected late 2027.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3954771?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3954771?reporttypeid=1",
+      "est_start": null,
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r33",
@@ -586,7 +747,11 @@
       "scope": "10-story, 128-room hotel with 6,000 SF restaurant. Phase of Lincoln Way Mixed-Use.",
       "intel": "Tied to Lincoln Way master agreement.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3683938?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3683938?reporttypeid=1",
+      "est_start": null,
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r34",
@@ -607,7 +772,11 @@
       "scope": "New 25,000 to 50,000 SF church with 305 parking stalls.",
       "intel": "Conditional use reviewed by Adel 7/27/26.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3717690?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3717690?reporttypeid=1",
+      "est_start": null,
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r35",
@@ -628,7 +797,11 @@
       "scope": "Convert 2-story former warehouse to 27,696 SF office. 108 SE 4th St.",
       "intel": "Plans announced, city approval as of 9/29/26.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3934300?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3934300?reporttypeid=1",
+      "est_start": null,
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r36",
@@ -639,7 +812,7 @@
       "category": "School / Education",
       "source": "Dodge",
       "due": null,
-      "due_label": "(Unestablished)",
+      "due_label": "(Unestablished) - sub prequal to CM at risk 12/9 12:00 PM, past",
       "due_precision": "text",
       "plans": "Yes, in Dodge",
       "gc_access": "Early, no GC listed",
@@ -649,7 +822,11 @@
       "scope": "Additions and alterations to the junior high, 8325 NE University Ave. Dodge lists 6,000 SF. CM at Risk delivery.",
       "intel": "Dodge DR# 202500394054. Sub prequalification to the CM at Risk was due Dec 9, 2026 at 12:00 PM CST (passed). No GC bid date. Design development. From Scott's 12/9/26 Dodge One 60-day export; not yet reviewed.",
       "last_updated": "2026-12-10",
-      "link": "https://www.constructionwire.com/Client/Report/Details/3955817?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3955817?reporttypeid=1",
+      "est_start": null,
+      "wb_bucket": "Potential Interest",
+      "source_group": "Dodge Direct",
+      "milestones": []
     },
     {
       "id": "r37",
@@ -670,7 +847,11 @@
       "scope": "New self-storage and retail, 2 buildings, 134,760 SF. 11001 Meredith Dr.",
       "intel": "Dodge DR# 202400044738. Planning schematics. Proposed for construction, schedules not set. From Scott's 12/9/26 Dodge One 50-mile export; not yet reviewed.",
       "last_updated": "2026-12-10",
-      "link": "https://www.construction.com/dcc/projects/202500394054/overview"
+      "link": "https://www.construction.com/dcc/projects/202500394054/overview",
+      "est_start": null,
+      "wb_bucket": "Potential Interest",
+      "source_group": "Dodge Direct",
+      "milestones": []
     },
     {
       "id": "r38",
@@ -691,7 +872,11 @@
       "scope": "New 6,467 SF tire center, 1410 Buckeye Ave. Dodge lists 2 stories.",
       "intel": "Dodge DR# 202500480825. Construction documents. Building permit under review, construction anticipated 2027. Separate store from the Indianola row (Hard Bid). From Scott's 12/9/26 Dodge One 50-mile export; not yet reviewed.",
       "last_updated": "2026-12-10",
-      "link": "https://www.construction.com/dcc/projects/202400044738/overview"
+      "link": "https://www.construction.com/dcc/projects/202400044738/overview",
+      "est_start": null,
+      "wb_bucket": "Potential Interest",
+      "source_group": "Dodge Direct",
+      "milestones": []
     },
     {
       "id": "r39",
@@ -712,7 +897,11 @@
       "scope": "New 1,554 SF Taco Bell. 4530 Mortensen Rd.",
       "intel": "Dodge DR# 202600374297. Construction documents. Permits submitted, construction anticipated 2027. From Scott's 12/9/26 Dodge One 50-mile export; not yet reviewed.",
       "last_updated": "2026-12-10",
-      "link": "https://www.construction.com/dcc/projects/202500480825/overview"
+      "link": "https://www.construction.com/dcc/projects/202500480825/overview",
+      "est_start": null,
+      "wb_bucket": "Potential Interest",
+      "source_group": "Dodge Direct",
+      "milestones": []
     },
     {
       "id": "r40",
@@ -733,7 +922,11 @@
       "scope": "Restaurant alterations. 4140 Park Ave.",
       "intel": "Dodge DR# 202600277756. Construction documents. Permit under review, construction anticipated 2027. GC already listed; likely taken unless they take sub bids. From Scott's 12/9/26 Dodge One 50-mile export; not yet reviewed.",
       "last_updated": "2026-12-10",
-      "link": "https://www.construction.com/dcc/projects/202600374297/overview"
+      "link": "https://www.construction.com/dcc/projects/202600374297/overview",
+      "est_start": null,
+      "wb_bucket": "Potential Interest",
+      "source_group": "Dodge Direct",
+      "milestones": []
     },
     {
       "id": "r41",
@@ -754,7 +947,11 @@
       "scope": "Ice cream shop alterations. 4540 Lower Beaver Rd.",
       "intel": "Dodge DR# 202600277781. Construction documents. Permit under review, construction anticipated 2027. From Scott's 12/9/26 Dodge One 50-mile export; not yet reviewed.",
       "last_updated": "2026-12-10",
-      "link": "https://www.construction.com/dcc/projects/202600277756/overview"
+      "link": "https://www.construction.com/dcc/projects/202600277756/overview",
+      "est_start": null,
+      "wb_bucket": "Potential Interest",
+      "source_group": "Dodge Direct",
+      "milestones": []
     },
     {
       "id": "r42",
@@ -775,7 +972,11 @@
       "scope": "New 4,574 SF convenience store. 1485 NW 72nd St.",
       "intel": "Dodge DR# 202500456983. Construction documents. Permit in review, construction anticipated 2027. From Scott's 12/9/26 Dodge One 50-mile export; not yet reviewed.",
       "last_updated": "2026-12-10",
-      "link": "https://www.construction.com/dcc/projects/202600277781/overview"
+      "link": "https://www.construction.com/dcc/projects/202600277781/overview",
+      "est_start": null,
+      "wb_bucket": "Potential Interest",
+      "source_group": "Dodge Direct",
+      "milestones": []
     },
     {
       "id": "r43",
@@ -796,7 +997,11 @@
       "scope": "New 22,476 SF worship facility (Minaret). 9379 Plum Dr.",
       "intel": "Dodge DR# 202600404277. Planning schematics. Site plan approved by Urbandale City Council 11/2/26, construction undetermined. From Scott's 12/9/26 Dodge One 50-mile export; not yet reviewed.",
       "last_updated": "2026-12-10",
-      "link": "https://www.construction.com/dcc/projects/202500456983/overview"
+      "link": "https://www.construction.com/dcc/projects/202500456983/overview",
+      "est_start": null,
+      "wb_bucket": "Potential Interest",
+      "source_group": "Dodge Direct",
+      "milestones": []
     },
     {
       "id": "r44",
@@ -817,7 +1022,11 @@
       "scope": "Additions and alterations to a 3,528 SF apartment building, 1 to 3 stories. 2453 E Grand Ave.",
       "intel": "Dodge DR# 202100500118. Construction documents. Permit under review, construction anticipated 2027. From Scott's 12/9/26 Dodge One 50-mile export; not yet reviewed.",
       "last_updated": "2026-12-10",
-      "link": "https://www.construction.com/dcc/projects/202600404277/overview"
+      "link": "https://www.construction.com/dcc/projects/202600404277/overview",
+      "est_start": null,
+      "wb_bucket": "Potential Interest",
+      "source_group": "Dodge Direct",
+      "milestones": []
     },
     {
       "id": "r45",
@@ -838,7 +1047,11 @@
       "scope": "New 11,728 SF restaurant. 3710 NE Spectrum Dr.",
       "intel": "Dodge DR# 202600123331. Construction documents. Permit under review, construction anticipated 2027. From Scott's 12/9/26 Dodge One 50-mile export; not yet reviewed.",
       "last_updated": "2026-12-10",
-      "link": "https://www.construction.com/dcc/projects/202100500118/overview"
+      "link": "https://www.construction.com/dcc/projects/202100500118/overview",
+      "est_start": null,
+      "wb_bucket": "Potential Interest",
+      "source_group": "Dodge Direct",
+      "milestones": []
     },
     {
       "id": "r46",
@@ -849,7 +1062,7 @@
       "category": "Multifamily / Mixed-Use",
       "source": "ConstructionWire (following)",
       "due": null,
-      "due_label": "Dec 2026 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Developer is GC",
@@ -859,7 +1072,11 @@
       "scope": "200 one- and two-story rental townhomes with pool, clubhouse, fitness center, dog park, garages.",
       "intel": "Hubbell listed as GC, likely sub opportunities only.",
       "last_updated": "2026-12-10",
-      "link": "https://www.constructionwire.com/Client/Report/Details/3781408?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3781408?reporttypeid=1",
+      "est_start": "Est. start Dec 2026 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r47",
@@ -870,7 +1087,7 @@
       "category": "Hospitality",
       "source": "ConstructionWire",
       "due": null,
-      "due_label": "Dec 2026 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, no GC listed",
@@ -880,7 +1097,11 @@
       "scope": "80-room hotel with golf entertainment venue. 5055 Merle Hay Rd.",
       "intel": "Contact details not pulled.",
       "last_updated": "2026-12-10",
-      "link": "https://www.constructionwire.com/Client/Report/Details/3937275?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3937275?reporttypeid=1",
+      "est_start": "Est. start Dec 2026 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r48",
@@ -891,7 +1112,7 @@
       "category": "Hospitality",
       "source": "ConstructionWire",
       "due": null,
-      "due_label": "Dec 2026 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, no GC listed",
@@ -901,7 +1122,11 @@
       "scope": "157-room hotel renovation and backfill with retail and restaurant. 206 8th St.",
       "intel": "Contact details not pulled.",
       "last_updated": "2026-12-10",
-      "link": "https://www.constructionwire.com/Client/Report/Details/3463835?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3463835?reporttypeid=1",
+      "est_start": "Est. start Dec 2026 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r49",
@@ -912,7 +1137,7 @@
       "category": "Multifamily / Mixed-Use",
       "source": "ConstructionWire",
       "due": null,
-      "due_label": "Dec 2026 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Developer is GC",
@@ -922,7 +1147,11 @@
       "scope": "320 apartments with clubhouse and athletic space.",
       "intel": "Contact details not pulled.",
       "last_updated": "2026-12-10",
-      "link": "https://www.constructionwire.com/Client/Report/Details/3966601?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3966601?reporttypeid=1",
+      "est_start": "Est. start Dec 2026 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r50",
@@ -933,7 +1162,7 @@
       "category": "Multifamily / Mixed-Use",
       "source": "ConstructionWire",
       "due": null,
-      "due_label": "Dec 2026 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, no GC listed",
@@ -943,7 +1172,11 @@
       "scope": "Redevelop the University of Commerce building into 14 apartments with 2,000 SF ground-floor retail. 615 Euclid Ave.",
       "intel": "City council approved preliminary urban renewal terms 10/28/26.",
       "last_updated": "2026-12-10",
-      "link": "https://www.constructionwire.com/Client/Report/Details/3966690?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3966690?reporttypeid=1",
+      "est_start": "Est. start Dec 2026 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r51",
@@ -954,7 +1187,7 @@
       "category": "Retail / Commercial",
       "source": "ConstructionWire",
       "due": null,
-      "due_label": "Dec 2026 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, no GC listed",
@@ -964,7 +1197,11 @@
       "scope": "New Burlington store, 10,000 to 25,000 SF, at Shoppes at Prairie Crossing. 550 Bass Pro Dr NW.",
       "intel": "Lease signed per 10/28/26 update.",
       "last_updated": "2026-12-10",
-      "link": null
+      "link": null,
+      "est_start": "Est. start Dec 2026 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r52",
@@ -975,7 +1212,7 @@
       "category": "School / Education",
       "source": "ConstructionWire",
       "due": null,
-      "due_label": "Dec 2026 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, public, no bid date yet",
@@ -985,7 +1222,11 @@
       "scope": "New fieldhouse, under 10,000 SF.",
       "intel": "CW: start 12/2026, finish Q1/2028, no bid date and no architect listed (last CW update 1/20/26). Warren County school, call district to find the architect and get on the bid list.",
       "last_updated": "2026-12-10",
-      "link": null
+      "link": null,
+      "est_start": "Est. start Dec 2026",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r53",
@@ -996,7 +1237,7 @@
       "category": "Multifamily / Mixed-Use",
       "source": "ConstructionWire (following)",
       "due": null,
-      "due_label": "Dec 2026 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, no GC listed",
@@ -1006,7 +1247,11 @@
       "scope": "3-story, 19-unit apartments.",
       "intel": "Outside 60 miles. Workforce housing tax credits awarded.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3962398?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3962398?reporttypeid=1",
+      "est_start": "Est. start Dec 2026 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r54",
@@ -1017,7 +1262,7 @@
       "category": "Retail / Commercial",
       "source": "ConstructionWire (following)",
       "due": null,
-      "due_label": "Dec 2026 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, no GC listed",
@@ -1027,7 +1272,11 @@
       "scope": "2-story commercial building, part of The Kirk mixed-use.",
       "intel": "Outside 60 miles. Pairs with Kirk Apartments.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3942385?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3942385?reporttypeid=1",
+      "est_start": "Est. start Dec 2026 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r55",
@@ -1038,7 +1287,7 @@
       "category": "Multifamily / Mixed-Use",
       "source": "ConstructionWire (following)",
       "due": null,
-      "due_label": "Dec 2026 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, no GC listed",
@@ -1048,7 +1297,11 @@
       "scope": "12 apartment units.",
       "intel": "Outside 60 miles. Workforce housing tax credits awarded.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3942398?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3942398?reporttypeid=1",
+      "est_start": "Est. start Dec 2026 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r56",
@@ -1059,7 +1312,7 @@
       "category": "Multifamily / Mixed-Use",
       "source": "ConstructionWire (following)",
       "due": null,
-      "due_label": "Dec 2026 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, no GC listed",
@@ -1069,7 +1322,11 @@
       "scope": "6 townhomes in three buildings.",
       "intel": "Outside 60 miles. Pairs with Briarstone Multifamily.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3942446?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3942446?reporttypeid=1",
+      "est_start": "Est. start Dec 2026 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     },
     {
       "id": "r57",
@@ -1080,7 +1337,7 @@
       "category": "Government / Public",
       "source": "ConstructionWire",
       "due": null,
-      "due_label": "Jun 2027 (est.)",
+      "due_label": "TBD",
       "due_precision": "month",
       "plans": "Not yet",
       "gc_access": "Early, public, no bid date yet",
@@ -1090,7 +1347,11 @@
       "scope": "New maintenance building and park infrastructure.",
       "intel": "Separate from the Sleepy Hollow lift and snowmaking bids in Dodge.",
       "last_updated": null,
-      "link": "https://www.constructionwire.com/Client/Report/Details/3942440?reporttypeid=1"
+      "link": "https://www.constructionwire.com/Client/Report/Details/3942440?reporttypeid=1",
+      "est_start": "Est. start Jun 2027 (unconfirmed)",
+      "wb_bucket": "Potential Interest",
+      "source_group": "Construction Wire",
+      "milestones": []
     }
   ],
   "calendar": [
@@ -1140,6 +1401,15 @@
       "kind": "event"
     },
     {
+      "date": "2026-12-15",
+      "start": "17:00",
+      "end": null,
+      "title": "RFPs target issue: Arcadia Building Level 3 Tenant Improvement (GC + Flooring)",
+      "detail": "R&R / Icon. GC and flooring packages, EOD after Mark/Scott review.",
+      "source": "Daily Recap (Dec 15)",
+      "kind": "event"
+    },
+    {
       "date": "2026-12-18",
       "start": null,
       "end": null,
@@ -1159,7 +1429,7 @@
     },
     {
       "date": "2026-12-22",
-      "start": null,
+      "start": "14:00",
       "end": null,
       "title": "Bid due: Vista Drive Quiznos TI",
       "detail": "Pursue",
@@ -1178,7 +1448,7 @@
     },
     {
       "date": "2026-12-28",
-      "start": null,
+      "start": "17:00",
       "end": null,
       "title": "Bid due: Arcadia Building Level 3 Tenant Improvement",
       "detail": "Pursue",
@@ -1233,6 +1503,13 @@
       "author": "Bid Board (Mark-confirmed)",
       "source": "Mark Reed via Orchestrator, Dec 14 11:14 AM CST",
       "text": "Vista Drive Quiznos TI (R&R / Icon): Mark confirmed he forwarded the ITBs to subs, so BP-01 through BP-04 went out. They were sent/distributed, not just staged.\nArcadia Building Level 3 TI (R&R / Icon): The pre-bid walk is done. The RFPs have not gone out yet and are pending. Stage set to Already Started."
+    },
+    {
+      "id": "u-2026-12-15-0940",
+      "ts": "2026-12-15T09:40:00-06:00",
+      "author": "Mark Reed",
+      "source": "Daily recap, Dec 15",
+      "text": "Vista Drive Quiznos TI: Bid packages BP-01 through BP-04 went out to subs Thursday, Dec 10. First-round follow-up on the Quiznos RFPs goes out today. A few sub estimates are already in, and more are starting to roll in.\nArcadia Level 3 TI: Bid packages are drafted. Mark and Scott review them early this afternoon. Target is to issue the general contracting and flooring packages by end of day Dec 15.\nPre-con process: Work continues on pre-con processes and SOPs. Mark and Scott meet again this afternoon to review and expand future-state objectives.\nBD brochure: Update and send to print this week."
     }
   ],
   "links": [

@@ -11,7 +11,8 @@
 
   var data = null;
   var pkgData = { jobs: [] };
-  var state = { tab: "Active", stage: "All", query: "" };
+  var state = { tab: "Active", stage: "All", source: "All", query: "" };
+  var SOURCES = ["Dodge Direct", "Construction Wire", "Organic"];
   var memory = {}; // fallback if localStorage is blocked (some Teams iframes)
 
   // ---------- helpers ----------
@@ -169,6 +170,17 @@
     return p.bucket === tab;
   }
 
+  function renderSourceFilter() {
+    var box = $("source-filter");
+    box.textContent = "";
+    var groups = SOURCES.concat(data.projects.some(function (p) { return p.source_group === "Unknown"; }) ? ["Unknown"] : []);
+    ["All"].concat(groups).forEach(function (s) {
+      var b = el("button", { class: "chip", type: "button", "aria-pressed": String(state.source === s), text: s === "All" ? "All sources" : s });
+      b.addEventListener("click", function () { state.source = s; renderSourceFilter(); renderBoard(); });
+      box.appendChild(b);
+    });
+  }
+
   function renderStageFilter() {
     var box = $("stage-filter");
     box.textContent = "";
@@ -190,6 +202,7 @@
     var rows = data.projects.filter(function (p) {
       if (!inTab(p, state.tab)) return false;
       if (state.stage !== "All" && (p.stage || "Not set") !== state.stage) return false;
+      if (state.source !== "All" && p.source_group !== state.source) return false;
       if (!q) return true;
       return [p.name, p.city, p.category, p.source, p.bucket].join(" ").toLowerCase().indexOf(q) >= 0;
     }).sort(function (a, b) { return sortKey(a) - sortKey(b); });
@@ -208,8 +221,24 @@
     else title.textContent = p.name;
 
     var due = el("div", { class: "due" }, [document.createTextNode("Due: " + p.due_label)]);
+    if (p.est_start) due.appendChild(el("span", { class: "est-start", text: p.est_start }));
     var f = p.due && ACTIVE.indexOf(p.bucket) >= 0 ? flag(countdown(p, now)) : null;
     if (f) due.appendChild(f);
+
+    var ms = null;
+    if (p.milestones && p.milestones.length) {
+      ms = el("div", { class: "milestones" }, [el("div", { class: "ms-title", text: "Additional milestones" })]);
+      var ul = el("ul");
+      p.milestones.forEach(function (m) {
+        var t = new Date(Date.UTC(+m.date.slice(0, 4), +m.date.slice(5, 7) - 1, +m.date.slice(8, 10)));
+        var when = t.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" }) + (m.start ? ", " + fmtClock(m.start) : "");
+        ul.appendChild(el("li", {}, [el("span", { text: m.label }), el("span", { class: "ms-date", text: when })]));
+      });
+      ms.appendChild(ul);
+    }
+
+    var editInterest = edit.enabled ? interestToggle(p) : null;
+    var editMs = edit.enabled ? milestoneForm(p) : null;
 
     var chips = el("div", { class: "stages", role: "group", "aria-label": "Stage for " + p.name });
     data.stages.forEach(function (s) {
@@ -234,9 +263,80 @@
     var cls = "proj" + (ACTIVE.indexOf(p.bucket) < 0 ? " cold" : "");
     return el("article", { class: cls }, [
       title,
-      el("div", { class: "meta", text: [p.bucket, p.city].filter(Boolean).join(" | ") }),
-      due, chips, more
+      el("div", { class: "meta" }, [
+        el("span", { class: "src-tag", text: p.source_group || "Unknown" }),
+        document.createTextNode([p.bucket, p.city].filter(Boolean).join(" | "))
+      ]),
+      due, ms, editMs, editInterest, chips, more
     ]);
+  }
+
+  // ---------- board edits (only when /api/edit is available, i.e. the Cloudflare site behind Access) ----------
+  var edit = { enabled: false };
+  var SAVED = "Saved \u2014 board updates in ~2\u20133 min";
+
+  function probeEditApi() {
+    return fetch("api/health", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { return !!(j && j.ok === true); })
+      .catch(function () { return false; });
+  }
+
+  function postEdit(type, projectKey, fields, status) {
+    status.className = "edit-status";
+    status.textContent = "Saving...";
+    return fetch("api/edit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: type, project_key: projectKey, fields: fields }) })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (r.ok && j.ok) { status.classList.add("ok"); status.textContent = SAVED; return true; }
+          throw new Error(j.error || "HTTP " + r.status);
+        });
+      })
+      .catch(function (e) { status.classList.add("err"); status.textContent = "Not saved: " + e.message; return false; });
+  }
+
+  function interestToggle(p) {
+    var current = p.bucket === "Pursue" ? "Pursue" : "Potential";
+    var box = el("div", { class: "interest", role: "group", "aria-label": "Interest for " + p.name }, [el("span", { class: "edit-label", text: "Interest:" })]);
+    var status = el("span", { class: "edit-status", role: "status" });
+    ["Pursue", "Potential", "Pass"].forEach(function (v) {
+      var b = el("button", { class: "chip", type: "button", "aria-pressed": String(v === current), text: v });
+      b.addEventListener("click", function () { if (v !== current) postEdit("interest", p.name, { interest: v }, status); });
+      box.appendChild(b);
+    });
+    box.appendChild(status);
+    return box;
+  }
+
+  function milestoneForm(p) {
+    var status = el("span", { class: "edit-status", role: "status" });
+    var label = el("input", { type: "text", maxlength: "120", placeholder: "Milestone label", "aria-label": "Milestone label for " + p.name });
+    var date = el("input", { type: "date", "aria-label": "Milestone date for " + p.name });
+    var form = el("form", { class: "ms-form", novalidate: "" }, [label, date, el("button", { class: "btn", type: "submit", text: "Add milestone" }), status]);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!label.value.trim() || !date.value) { status.className = "edit-status err"; status.textContent = "Enter a label and a date."; return; }
+      postEdit("milestone", p.name, { label: label.value.trim(), date: date.value }, status).then(function (ok) { if (ok) { label.value = ""; date.value = ""; } });
+    });
+    return el("details", { class: "ms-add" }, [el("summary", { text: "Add milestone" }), form]);
+  }
+
+  function wireAddJob() {
+    var btn = $("add-job-btn"), form = $("add-job-form"), status = form.querySelector(".edit-status");
+    btn.addEventListener("click", function () {
+      form.hidden = !form.hidden;
+      btn.setAttribute("aria-expanded", String(!form.hidden));
+    });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = function (n) { return form.elements[n].value.trim(); };
+      var fields = { title: v("title"), source: v("source") };
+      ["description", "bid_date", "link"].forEach(function (n) { if (v(n)) fields[n] = v(n); });
+      var err = !fields.title ? "Enter a project title." : !fields.source ? "Pick a source." :
+        fields.link && !/^https?:\/\/\S+$/.test(fields.link) ? "Web link must start with http:// or https://." : "";
+      if (err) { status.className = "edit-status err"; status.textContent = err; return; }
+      postEdit("add_job", fields.title, fields, status).then(function (ok) { if (ok) form.reset(); });
+    });
   }
 
   function renderMarks(marks) {
@@ -597,11 +697,20 @@
   }
 
   function start() {
+    probeEditApi().then(function (ok) {
+      edit.enabled = ok;
+      if (ok) { $("edit-tools").hidden = false; wireAddJob(); }
+      startRender();
+    });
+  }
+
+  function startRender() {
     var now = nowCT();
     renderSnapshot(now);
     renderCalendar(now);
     renderTabs();
     renderStageFilter();
+    renderSourceFilter();
     renderBoard();
     renderPackages();
     renderUpdates();
