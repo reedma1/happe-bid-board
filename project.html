@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Dashboard | Happe Commercial Bid Board</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <img class="logo" src="assets/logo.png" alt="Happe Commercial">
+    <div class="top-text">
+      <h1 id="proj-title">Project Dashboard</h1>
+      <p id="proj-sub" class="muted-on-dark">Loading...</p>
+    </div>
+    <nav class="jump" aria-label="Navigation">
+      <a href="index.html">&larr; Back to Bid Board</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="load-error" class="banner error" hidden></div>
+
+    <section id="dash-overview" aria-labelledby="h-overview">
+      <h2 id="h-overview">Project Overview</h2>
+      <div id="overview-cards" class="dash-grid"></div>
+    </section>
+
+    <section id="dash-packages" aria-labelledby="h-packages">
+      <h2 id="h-packages">Bid Package Report &amp; Applicable Scopes</h2>
+      <p class="muted">Carry numbers and basis come from the Rev 2 Bid Tracker (Board Feed tab). AI Estimated Plugs are always labeled as plugs.</p>
+      <div id="packages-box"></div>
+    </section>
+
+    <section id="dash-tracking" aria-labelledby="h-tracking">
+      <h2 id="h-tracking">Subcontractor Bid Tracker &amp; Working Live Draft Estimate</h2>
+      <div id="tracking-cards" class="dash-grid"></div>
+    </section>
+
+    <section id="dash-milestones" aria-labelledby="h-milestones">
+      <h2 id="h-milestones">Milestones</h2>
+      <div id="milestones-box"></div>
+    </section>
+  </main>
+
+  <footer>Happe Commercial Pre-Con Bid Board | Project Dashboard</footer>
+  <script>
+  (function () {
+    "use strict";
+    function $(id) { return document.getElementById(id); }
+    function el(tag, props, children) {
+      var n = document.createElement(tag);
+      Object.keys(props || {}).forEach(function (k) {
+        if (k === "class") n.className = props[k];
+        else if (k === "text") n.textContent = props[k];
+        else n.setAttribute(k, props[k]);
+      });
+      (children || []).forEach(function (c) { if (c) n.appendChild(c); });
+      return n;
+    }
+    function fmtMoney(v) {
+      if (v === null || v === undefined || v === "") return "TBD";
+      return "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    var id = params.get("id");
+
+    Promise.all([
+      fetch("data/board-data.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }),
+      fetch("source-data/job-status.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+    ]).then(function (res) {
+      var d = res[0], jobStatusMap = res[1] || {};
+      var p = (d.projects || []).filter(function (x) { return x.id === id || x.name === id; })[0];
+      if (!p) {
+        $("load-error").hidden = false;
+        $("load-error").textContent = "Project not found.";
+        $("proj-sub").textContent = "";
+        return;
+      }
+      var js = p.job_status || jobStatusMap[p.name] || {};
+      document.title = p.name + " | Happe Commercial Bid Board";
+      $("proj-title").textContent = p.name + (js.job_number ? " (" + js.job_number + ")" : "");
+      $("proj-sub").textContent = [js.location || p.city || "Location TBD", "Due: " + (p.due_label || "TBD"), p.source_group || "Unknown"].join(" | ");
+
+      // Overview cards
+      var ov = $("overview-cards");
+      var metaList = el("dl");
+      [
+        ["Location", js.location || p.city || "TBD"],
+        ["Job #", js.job_number || "TBD"],
+        ["Category", p.category || "TBD"],
+        ["Owner type", p.owner_type || "TBD"],
+        ["Bid due", p.due_label || "TBD"],
+        ["Sub bids due", js.sub_due || "TBD"],
+        ["RFPs issued", js.rfp_issued || "Not yet issued"]
+      ].forEach(function (kv) {
+        metaList.appendChild(el("dt", { text: kv[0] }));
+        metaList.appendChild(el("dd", { text: kv[1] }));
+      });
+      var infoCard = el("div", { class: "dash-card" }, [el("h3", { text: "Project Details" }), metaList]);
+      if (p.link) {
+        infoCard.appendChild(el("p", {}, [el("a", { class: "btn", href: p.link, target: "_blank", rel: "noopener noreferrer", text: "Open on " + (p.source_group || "source site") })]));
+      }
+      ov.appendChild(infoCard);
+
+      var writeupText = js.writeup || p.scope || p.intel || "No project write-up added yet.";
+      var writeupCard = el("div", { class: "dash-card" }, [
+        el("h3", { text: "Project Write-Up" }),
+        el("p", { text: writeupText }),
+        (p.intel && p.intel !== writeupText) ? el("p", { class: "muted", text: "Latest intel: " + p.intel }) : null
+      ]);
+      ov.appendChild(writeupCard);
+
+      // Bid Package Report & Applicable Scopes
+      var pkgBox = $("packages-box");
+      var pkgs = js.packages || [];
+      if (!pkgs.length) {
+        pkgBox.appendChild(el("div", { class: "empty", text: "No bid packages loaded yet for this project." }));
+      } else {
+        var total = 0;
+        var tbody = el("tbody");
+        pkgs.forEach(function (pkg) {
+          if (typeof pkg.carry_amount === "number") total += pkg.carry_amount;
+          var basisCell = el("td", {}, [
+            document.createTextNode(pkg.carry_basis || ""),
+            pkg.is_plug ? el("span", { class: "plug-badge", text: "AI Estimated Plug" }) : null
+          ]);
+          var lvlCell = el("td", {}, [
+            pkg.leveling_url
+              ? el("a", { href: pkg.leveling_url, target: "_blank", rel: "noopener noreferrer", text: "Open leveling" })
+              : el("span", { class: "muted", text: pkg.status || "Pending" })
+          ]);
+          tbody.appendChild(el("tr", {}, [
+            el("td", { text: pkg.code || "" }),
+            el("td", { text: pkg.trade || "" }),
+            el("td", { class: "num", text: fmtMoney(pkg.carry_amount) }),
+            basisCell,
+            lvlCell
+          ]));
+        });
+        tbody.appendChild(el("tr", {}, [
+          el("td", { colspan: "2" }, [el("b", { text: "Subtotal (Board Feed Carry)" })]),
+          el("td", { class: "num" }, [el("b", { text: fmtMoney(total) })]),
+          el("td", { colspan: "2", class: "muted", text: "Includes labeled AI Estimated Plugs where unquoted" })
+        ]));
+        var table = el("table", { class: "pkg-table" }, [
+          el("thead", {}, [el("tr", {}, [
+            el("th", { text: "Package" }),
+            el("th", { text: "Scope / Trade" }),
+            el("th", { text: "Carry $" }),
+            el("th", { text: "Carry Basis" }),
+            el("th", { text: "Leveling" })
+          ])]),
+          tbody
+        ]);
+        pkgBox.appendChild(table);
+      }
+
+      // Tracker & Estimate cards
+      var trBox = $("tracking-cards");
+      trBox.appendChild(el("div", { class: "dash-card" }, [
+        el("h3", { text: "Subcontractor Bid Tracker" }),
+        el("p", { text: js.tracker_status || "No bid tracker linked yet." }),
+        js.tracker_url ? el("a", { class: "btn", href: js.tracker_url, target: "_blank", rel: "noopener noreferrer", text: "Open Bid Tracker" }) : null
+      ]));
+      trBox.appendChild(el("div", { class: "dash-card" }, [
+        el("h3", { text: "Working Live Draft Estimate" }),
+        el("p", { text: js.estimate_status || "No live draft estimate linked yet." }),
+        js.estimate_url ? el("a", { class: "btn", href: js.estimate_url, target: "_blank", rel: "noopener noreferrer", text: "Open Draft Estimate" }) : null
+      ]));
+
+      // Milestones
+      var msBox = $("milestones-box");
+      var ms = p.milestones || [];
+      if (!ms.length) {
+        msBox.appendChild(el("p", { class: "muted", text: "No milestones recorded." }));
+      } else {
+        var ul = el("ul", { class: "updates" });
+        ms.forEach(function (m) {
+          ul.appendChild(el("li", {}, [el("b", { text: m.label }), document.createTextNode(" — " + m.date + (m.start ? " " + m.start : ""))]));
+        });
+        msBox.appendChild(ul);
+      }
+    }).catch(function (e) {
+      $("load-error").hidden = false;
+      $("load-error").textContent = "Could not load project dashboard (" + e.message + ").";
+    });
+  })();
+  </script>
+</body>
+</html>

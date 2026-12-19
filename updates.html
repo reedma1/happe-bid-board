@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Field Updates | Happe Commercial Bid Board</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <img class="logo" src="assets/logo.png" alt="Happe Commercial">
+    <div class="top-text">
+      <h1>All Field Updates</h1>
+      <p id="refreshed" class="muted-on-dark">Loading...</p>
+    </div>
+    <nav class="jump" aria-label="Navigation">
+      <a href="index.html">&larr; Back to Bid Board</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="load-error" class="banner error" hidden></div>
+    <section aria-labelledby="h-all-updates">
+      <h2 id="h-all-updates">Complete Field Updates Log <span class="tag">append-only</span></h2>
+      <p id="update-count" class="muted"></p>
+      <ul id="update-list" class="updates"></ul>
+    </section>
+  </main>
+
+  <footer>Source: Happe Commercial Pre-Con Bid Board. Append-only log.</footer>
+  <script>
+  (function () {
+    "use strict";
+    var TZ = "America/Chicago";
+    var KEY_UPDATES = "bidboard.updates.v1";
+    function $(id) { return document.getElementById(id); }
+    function el(tag, props, children) {
+      var n = document.createElement(tag);
+      Object.keys(props || {}).forEach(function (k) {
+        if (k === "class") n.className = props[k];
+        else if (k === "text") n.textContent = props[k];
+        else n.setAttribute(k, props[k]);
+      });
+      (children || []).forEach(function (c) { if (c) n.appendChild(c); });
+      return n;
+    }
+    function fmtStamp(iso) {
+      var p = {};
+      new Intl.DateTimeFormat("en-US", { timeZone: TZ, month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" })
+        .formatToParts(new Date(iso)).forEach(function (x) { p[x.type] = x.value; });
+      return p.month + " " + p.day + ", " + p.year + " " + p.hour + ":" + p.minute + " " + p.dayPeriod + " " + p.timeZoneName;
+    }
+    function localUpdates() {
+      try { return JSON.parse(localStorage.getItem(KEY_UPDATES) || "[]") || []; } catch (e) { return []; }
+    }
+    fetch("data/board-data.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (d) {
+        $("refreshed").textContent = "Refreshed " + fmtStamp(d.generated_at);
+        var shared = (d.updates || []).map(function (u) { return Object.assign({ unsynced: false }, u); });
+        var local = localUpdates().map(function (u) { return Object.assign({ unsynced: true }, u); });
+        var all = shared.concat(local).sort(function (a, b) { return new Date(b.ts) - new Date(a.ts); });
+        $("update-count").textContent = all.length + " update" + (all.length === 1 ? "" : "s") + " total (newest first).";
+        var ul = $("update-list");
+        all.forEach(function (u) {
+          var head = el("div", { class: "head" }, [
+            el("b", { text: u.author }),
+            document.createTextNode(" | " + fmtStamp(u.ts) + (u.source ? " | " + u.source : "") + (u.unsynced ? " | local, not yet synced" : ""))
+          ]);
+          ul.appendChild(el("li", { class: u.unsynced ? "unsynced" : "" }, [head, el("div", { class: "body", text: u.text })]));
+        });
+      })
+      .catch(function (e) {
+        $("load-error").hidden = false;
+        $("load-error").textContent = "Could not load field updates (" + e.message + ").";
+      });
+  })();
+  </script>
+</body>
+</html>

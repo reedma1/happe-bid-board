@@ -31,7 +31,7 @@ COLUMNS = {
 }
 BUCKETS = ["Pursue", "Potential Interest"]  # visible on the board
 HIDDEN = ["Pass", "Closed-Lost"]  # parsed for the audit count only, never written to board-data.json
-STAGES = ["Pipeline", "Action Required", "Already Started"]
+STAGES = ["Pipeline", "Already Started"]
 SOURCE_GROUPS = ["Dodge Direct", "Construction Wire", "Organic"]  # anything else is "Unknown"
 # Project Scout 12/14: CW month values are estimated construction START months. These two are confirmed by workbook intel.
 CONFIRMED_START = {"Saydel HS Softball Press Box, Restrooms and Concessions", "Martensdale-St Marys CSD Fieldhouse, Martensdale"}
@@ -242,8 +242,8 @@ def apply_todo_edits(todos, log):
             if f["title"].lower() in titles:
                 notes.append(f"todo_add {f['title']}: already on the list, skipped")
                 continue
-            t = {"id": "t-" + e["id"], "title": f["title"], "assignee": f["assignee"], "done": False,
-                 "created_ts": e["ts"], "comments": []}
+            t = {"id": "t-" + e["id"], "title": f["title"], "assignee": f["assignee"], "project": f.get("project") or "",
+                 "done": False, "created_ts": e["ts"], "comments": []}
             todos.append(t); by_id[t["id"]] = t; titles.add(f["title"].lower())
         elif e["type"] in ("todo_toggle", "todo_comment"):
             t = by_id.get(key)
@@ -256,14 +256,23 @@ def apply_todo_edits(todos, log):
     return todos, notes
 
 
+def match_project_name(title, active_projects):
+    low = (title or "").lower()
+    for p in active_projects:
+        if any(k in low for k in project_keys(p["name"])):
+            return p["name"]
+    return ""
+
+
 def build_calendar(seed, projects):
-    items = [dict(i, kind="event") for i in seed]
+    active = [p for p in projects if p["bucket"] == "Pursue"]
+    items = [dict(i, kind="event", project_name=i.get("project_name") or match_project_name(i.get("title"), active)) for i in seed]
     for p in projects:
         if p["bucket"] == "Pursue" and p["due"]:
             d, _, t = p["due"].partition("T")
             items.append({"date": d, "start": None if t == "00:00" else t, "end": None,
                           "title": f"Bid due: {p['name']}", "detail": f"{p['bucket']} - {p['city'] or ''}".strip(" -"),
-                          "source": "Pipeline workbook", "kind": "bid-due", "project_id": p["id"]})
+                          "source": "Pipeline workbook", "kind": "bid-due", "project_id": p["id"], "project_name": p["name"]})
     return sorted(items, key=lambda i: (i["date"], i["start"] or ""))
 
 
@@ -281,10 +290,16 @@ def main():
     for n in todo_notes:
         print("edit skipped:", n)
     seed = load("milestones.json")["projects"] if (DATA / "milestones.json").exists() else {}
+    job_status_path = ROOT / "source-data" / "job-status.json"
+    if not job_status_path.exists():
+        job_status_path = DATA / "job-status.json"
+    job_status = json.loads(job_status_path.read_text()) if job_status_path.exists() else {}
     calendar = build_calendar(load("calendar.json"), projects)
     for p in projects:
         p["source_group"] = source_group(p)
         p["milestones"] = milestones_for(p, calendar, seed.get(p["name"], []) + edit_milestones.get(p["name"], []))
+        if p["name"] in job_status:
+            p["job_status"] = job_status[p["name"]]
     updates = load("updates.json")
     check_updates(updates)
     out = {

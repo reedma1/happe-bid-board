@@ -19,6 +19,7 @@
       <a href="#snapshot">Snapshot</a>
       <a href="#updates">Field updates</a>
       <a href="#calendar">Look-ahead</a>
+      <a href="#todos">Tasks</a>
       <a href="#board">Bid board</a>
     </nav>
   </header>
@@ -34,20 +35,58 @@
 
     <section id="updates" aria-labelledby="h-updates">
       <h2 id="h-updates">Field updates <span class="tag">append-only</span></h2>
-      <p class="muted">Read-only log. To add one, open the menu (top left) and pick Manual Field Update.</p>
+      <div class="section-bar">
+        <p class="muted">Showing the last 3 days. To add one, open the menu (top left) and pick Manual Field Update.</p>
+        <div class="row">
+          <button type="button" class="btn" id="updates-toggle" hidden>Show all updates</button>
+          <a class="btn" href="updates.html">All field updates &rarr;</a>
+        </div>
+      </div>
       <ul id="update-list" class="updates"></ul>
     </section>
 
     <section id="calendar" aria-labelledby="h-calendar">
-      <h2 id="h-calendar">Look-ahead</h2>
+      <h2 id="h-calendar">2-Week Look-ahead</h2>
+      <div class="section-bar">
+        <label class="inline-filter">Project:
+          <select id="cal-project-filter" aria-label="Filter look-ahead by project"></select>
+        </label>
+        <button type="button" class="btn" id="open-month-inline">Open full calendar</button>
+      </div>
       <ol id="calendar-list" class="cal"></ol>
+    </section>
+
+    <section id="todos" aria-labelledby="h-todos">
+      <h2 id="h-todos">Tasks</h2>
+      <p id="todo-note" class="muted">Read-only on this host. Sign in on the Cloudflare board to add, check off, or comment on tasks.</p>
+      <div id="todo-tools" hidden>
+        <button type="button" class="btn" id="todo-add-btn" aria-expanded="false" aria-controls="todo-add-form">+ Add task</button>
+        <form id="todo-add-form" class="edit-form" hidden novalidate>
+          <label>Task <input name="title" maxlength="200" required placeholder="What needs to get done"></label>
+          <label>Assignee
+            <select name="assignee" required>
+              <option value="Mark">Mark</option>
+              <option value="Scott">Scott</option>
+              <option value="Tim">Tim</option>
+              <option value="Claude">Claude</option>
+              <option value="TBD">TBD</option>
+            </select>
+          </label>
+          <label>Project
+            <select name="project" id="todo-project-select">
+              <option value="">(No project)</option>
+            </select>
+          </label>
+          <div class="row"><button type="submit" class="btn primary">Add task</button> <span class="edit-status" role="status"></span></div>
+        </form>
+      </div>
+      <ul id="todo-list" class="todos"></ul>
     </section>
 
     <section id="board" aria-labelledby="h-board">
       <h2 id="h-board">Bid board</h2>
       <ul id="tab-legend" class="legend" aria-label="What each tab means">
         <li><b>Active:</b> bids we are pursuing right now.</li>
-        <li><b>Pursue:</b> same set as Active, shown on its own tab.</li>
         <li><b>Potential Interest:</b> leads being watched or reviewed.</li>
         <li><b>All:</b> every project shown on this board.</li>
       </ul>
@@ -85,6 +124,7 @@
     </div>
     <h3 class="drawer-h">Tools</h3>
     <button type="button" class="drawer-item" id="open-update">Manual Field Update<span>Add a daily note. Append-only.</span></button>
+    <a class="drawer-item drawer-link" id="open-all-updates" href="updates.html">All Field Updates<span>Full append-only log beyond the last 3 days.</span></a>
     <button type="button" class="drawer-item" id="open-month">Monthly Calendar<span>Full month. Tap a date for its tasks.</span></button>
     <h3 class="drawer-h">Other tools</h3>
     <div id="link-cards" class="drawer-links"></div>
@@ -97,7 +137,7 @@
     </div>
     <form id="update-form" class="update-form">
       <label>Name <input id="u-author" required maxlength="60" autocomplete="name"></label>
-      <label>Update <textarea id="u-text" required rows="3" maxlength="2000" placeholder="What changed on the bids today"></textarea></label>
+      <label>Update <textarea id="u-text" required rows="3" maxlength="2000" placeholder="What changed on the bids today (Enter to post, Shift+Enter for new line)"></textarea></label>
       <div class="row">
         <button type="submit" class="btn primary">Post update</button>
         <button type="button" id="copy-updates" class="btn">Copy unsynced updates as JSON</button>
@@ -116,6 +156,9 @@
       <button type="button" class="btn" id="month-prev" aria-label="Previous month">&lsaquo; Prev</button>
       <button type="button" class="btn" id="month-today">Today</button>
       <button type="button" class="btn" id="month-next" aria-label="Next month">Next &rsaquo;</button>
+      <label class="inline-filter">Project:
+        <select id="month-project-filter" aria-label="Filter calendar by project"></select>
+      </label>
     </div>
     <div id="month-grid" class="month-grid" role="grid" aria-labelledby="month-title"></div>
     <div id="month-detail" class="month-detail" aria-live="polite"></div>

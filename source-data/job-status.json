@@ -1,0 +1,84 @@
+{
+  "Vista Drive Quiznos TI": {
+    "job_number": "1001222",
+    "location": "West Des Moines, IA",
+    "rfp_issued": "2026-12-10",
+    "bidders_filled": true,
+    "sub_due": "2026-12-18",
+    "owner_due": "2026-12-22T14:00",
+    "writeup": "Operating Quiznos TI refresh via R&R Realty / Icon Construction. Overnight work only (~11 nights, crews of ~2). Odorous work limited to Fri 5 PM to Sat 8 PM.",
+    "tracker_status": "Sub bids due Fri Dec 18; independent leveling pass completed.",
+    "estimate_status": "Working live draft estimate in progress (Rev 2 templates).",
+    "packages": [
+      {
+        "code": "BP-01",
+        "trade": "Painting",
+        "status": "Leveled",
+        "carry_amount": 10500,
+        "carry_basis": "Richmond Renovations base bid",
+        "is_plug": false,
+        "leveling_url": null
+      },
+      {
+        "code": "BP-02",
+        "trade": "Acoustical Ceilings",
+        "status": "Leveled (provisional)",
+        "carry_amount": 9481.81,
+        "carry_basis": "Power Construction labor + Home Depot material",
+        "is_plug": false,
+        "leveling_url": null
+      },
+      {
+        "code": "BP-03",
+        "trade": "Flooring & Tile",
+        "status": "Leveled",
+        "carry_amount": 39386.32,
+        "carry_basis": "Eternal Construction after-hours install",
+        "is_plug": false,
+        "leveling_url": null
+      },
+      {
+        "code": "BP-03A",
+        "trade": "CT-1 Tile Material",
+        "status": "Plug",
+        "carry_amount": 12360,
+        "carry_basis": "AI Estimated Plug (IS allowance incl. tax)",
+        "is_plug": true,
+        "leveling_url": null
+      },
+      {
+        "code": "BP-04",
+        "trade": "Electrical",
+        "status": "Leveled",
+        "carry_amount": 19350,
+        "carry_basis": "B&L Electric base bid",
+        "is_plug": false,
+        "leveling_url": null
+      },
+      {
+        "code": "BP-05",
+        "trade": "Plumbing",
+        "status": "Plug",
+        "carry_amount": 1500,
+        "carry_basis": "AI Estimated Plug (unquoted scope)",
+        "is_plug": true,
+        "leveling_url": null
+      }
+    ]
+  },
+  "Arcadia Building Level 3 Tenant Improvement": {
+    "job_number": "1001228",
+    "location": "Des Moines, IA",
+    "rfp_issued": "2026-12-15",
+    "bidders_filled": true,
+    "addendum_1": "2026-12-18",
+    "walkthrough": "2026-12-22",
+    "sub_due": null,
+    "owner_due": "2026-12-28T17:00",
+    "notes": "Confirm sub_due and owner_due dates against Arcadia Nextcloud folder notes.",
+    "writeup": "Arcadia Level 3 Tenant Improvement for R&R Realty (ICON contact Conner Rupprecht). 14 bid packages issued; Addendum 1 received Dec 18; walkthrough Tue Dec 22.",
+    "tracker_status": "14 bid packages issued Dec 15; Addendum 1 review in progress.",
+    "estimate_status": "Draft estimate pending sub quotes.",
+    "packages": []
+  }
+}

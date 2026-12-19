@@ -6,13 +6,13 @@
 // and the edit is INSERTed into the D1 database bound as EDITS_DB (table edits, insert-only).
 // GET  /api/edits -> every stored edit, oldest first, in the data/edits.json record shape.
 const TYPES = ["interest", "add_job", "milestone", "todo_add", "todo_toggle", "todo_comment"];
-const ASSIGNEES = ["Mark", "Scott", "Tim", "TBD"];
+const ASSIGNEES = ["Mark", "Scott", "Tim", "Claude", "TBD"];
 // Sign-in email -> name shown on to-do comments and check-offs.
 const PEOPLE = { "mark.reed@happecommercial.com": "Mark", "scott.swacker@happecommercial.com": "Scott" };
 const INTERESTS = ["Pursue", "Potential", "Pass"];
 const SOURCES = ["Dodge Direct", "Construction Wire", "Organic"];
-const LIMITS = { title: 200, description: 2000, label: 120, project_key: 200, link: 500, text: 1000 };
-const ALLOWED = { interest: ["interest"], add_job: ["title", "description", "bid_date", "link", "source"], milestone: ["label", "date"], todo_add: ["title", "assignee"], todo_toggle: ["done"], todo_comment: ["text"] };
+const LIMITS = { title: 200, description: 2000, label: 120, project_key: 200, project: 200, link: 500, text: 1000 };
+const ALLOWED = { interest: ["interest"], add_job: ["title", "description", "bid_date", "link", "source"], milestone: ["label", "date"], todo_add: ["title", "assignee", "project"], todo_toggle: ["done"], todo_comment: ["text"] };
 
 const bad = (msg, status = 400) => Response.json({ ok: false, error: msg }, { status });
 
@@ -41,8 +41,11 @@ function cleanFields(type, f) {
     return { interest: f.interest };
   }
   if (type === "todo_add") {
-    if (!ASSIGNEES.includes(f.assignee)) throw new Error("assignee must be Mark, Scott, Tim or TBD");
-    return { title: text(f.title, "title", true), assignee: f.assignee };
+    if (!ASSIGNEES.includes(f.assignee)) throw new Error("assignee must be Mark, Scott, Tim, Claude or TBD");
+    const out = { title: text(f.title, "title", true), assignee: f.assignee };
+    const proj = text(f.project, "project", false);
+    if (proj) out.project = proj;
+    return out;
   }
   if (type === "todo_toggle") {
     if (typeof f.done !== "boolean") throw new Error("done must be true or false");

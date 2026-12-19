@@ -15,15 +15,15 @@ from pathlib import Path
 
 TYPES = ("interest", "add_job", "milestone", "todo_add", "todo_toggle", "todo_comment")
 TODO_TYPES = ("todo_add", "todo_toggle", "todo_comment")
-ASSIGNEES = ("Mark", "Scott", "Tim", "TBD")
+ASSIGNEES = ("Mark", "Scott", "Tim", "Claude", "TBD")
 # Sign-in email -> name shown on to-do comments and check-offs.
 PEOPLE = {"mark.reed@happecommercial.com": "Mark", "scott.swacker@happecommercial.com": "Scott"}
 INTERESTS = ("Pursue", "Potential", "Pass")
 SOURCES = ("Dodge Direct", "Construction Wire", "Organic")
-LIMITS = {"title": 200, "description": 2000, "label": 120, "project_key": 200, "editor": 200, "text": 1000, "link": 500, "id": 100}
+LIMITS = {"title": 200, "description": 2000, "label": 120, "project_key": 200, "project": 200, "editor": 200, "text": 1000, "link": 500, "id": 100}
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ALLOWED = {"interest": {"interest"}, "add_job": {"title", "description", "bid_date", "link", "source"}, "milestone": {"label", "date"},
-           "todo_add": {"title", "assignee"}, "todo_toggle": {"done"}, "todo_comment": {"text"}}
+           "todo_add": {"title", "assignee", "project"}, "todo_toggle": {"done"}, "todo_comment": {"text"}}
 
 
 def _text(v, name, required=True):
@@ -70,7 +70,11 @@ def validate_fields(kind, fields):
     if kind == "todo_add":
         if fields.get("assignee") not in ASSIGNEES:
             raise ValueError(f"assignee must be one of {', '.join(ASSIGNEES)}")
-        return {"title": _text(fields.get("title"), "title"), "assignee": fields["assignee"]}
+        out = {"title": _text(fields.get("title"), "title"), "assignee": fields["assignee"]}
+        proj = _text(fields.get("project"), "project", required=False)
+        if proj:
+            out["project"] = proj
+        return out
     if kind == "todo_toggle":
         if not isinstance(fields.get("done"), bool):
             raise ValueError("done must be true or false")
